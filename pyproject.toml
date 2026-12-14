@@ -1,5 +1,5 @@
 [project]
-name = "pe-stake-model"
+name = "friction"
 version = "0.1.0"
 description = "Continuous fair value and tradeable price for limited-partner stakes in private funds"
 readme = "README.md"

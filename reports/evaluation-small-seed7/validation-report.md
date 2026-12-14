@@ -1,6 +1,6 @@
 # Validation report
 
-Dataset `small-seed7` (content hash `f3d44b8590fd`, synthetic). Specification `d179053a4740`, matching the frozen `spec-frozen-v5`.
+Dataset `small-seed7` (content hash `f3d44b8590fd`, synthetic). Specification `72e3a62a03b8`, matching the frozen `spec-frozen-v6`.
 
 The test window is locked: nothing below used data known after 2023-04-01, and no estimate in the test window was made. `pe-model final-report` opens it once.
 

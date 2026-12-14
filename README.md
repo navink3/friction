@@ -16,7 +16,7 @@ any moment, this model gives two, each with a band around it:
 ## Status
 
 - **The model code is written and tested:** about 23,000 lines of Python in 119 source
-  files, and 469 tests. The parts of the original design that are left out or simplified are
+  files, and 470 tests. The parts of the original design that are left out or simplified are
   logged with the reason ([logs/decisions.md](logs/decisions.md): D-38, D-41, D-44, D-45).
 - **No real data has been loaded.** Fund data has to be licensed and has not been bought
   yet. Every result in this repository comes from a synthetic world that the code
@@ -59,7 +59,7 @@ any moment, this model gives two, each with a band around it:
   lists and alternative targets are fitted beside the frozen model and marked eligible
   only if they beat it on validation. Adopting one means a logged decision, a new freeze
   and a fresh fit.
-- **Everything is logged:** 47 design decisions
+- **Everything is logged:** 48 design decisions
   ([logs/decisions.md](logs/decisions.md)), 13 assumptions
   ([logs/assumptions.md](logs/assumptions.md)) and 35 findings
   ([logs/findings.md](logs/findings.md)), including those that went against the model.

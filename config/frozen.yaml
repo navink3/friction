@@ -1,6 +1,6 @@
-label: spec-frozen-v5
-frozen_at: '2026-12-14T14:31:53+00:00'
-spec_hash: d179053a4740e6ce1c5263351cc004222f0bd372f3ff81e49d927fb8a9e30176
+label: spec-frozen-v6
+frozen_at: '2026-12-14T16:00:59+00:00'
+spec_hash: 72e3a62a03b826ffb31ba346ca4f12b02dfb1085562396610542afcb11b52a77
 libraries:
   numpy: 2.5.5
   pandas: 3.1.1
@@ -147,5 +147,5 @@ files:
   config/synth/large.yaml: 7f4fa2618250975a186fa35ef5f450b36e65a7c9236e5d0c93fd20a1baedb244
   config/synth/small.yaml: 3ae3243710384d55d292ee193198d57c1ec012d0ac73475757e2d8c66734513e
   config/thresholds.yaml: 9333036264edfcd15c17919fc5a68350481ffc8c3da9d09adfaa4c5831dda642
-  pyproject.toml: 2b232a624384dab3a83cd664a9d0b43c951b09834e8ca30cdb83d3b7ba388ffc
-  uv.lock: 60191dc5a887026b450725cfbcb3c881ffa6e4d0f16035eae48fd484ff63ae23
+  pyproject.toml: a487a5ea069085924e86a4705babc8fd7a7671b76cbcfc9a5268717115ecb840
+  uv.lock: f251627a1173a4f2f97c6d09df19151fc3ea6e3bef12bcc0c8e632099a96b28b

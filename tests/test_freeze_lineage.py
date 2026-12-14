@@ -5,6 +5,10 @@ with the decision that changed it.
 the file does: for Python, the syntax tree without docstrings (so comments, docstrings and
 layout do not count); for YAML, the parsed values; for anything else, the bytes. The hashes
 are of Python 3.12's syntax tree, the version the project pins.
+
+The project took its repository's name after the first freeze (D-48). A name is not logic,
+so `pyproject.toml` and `uv.lock` are compared as the first freeze named the project: any
+other difference in them, such as a dependency or a locked version, still counts.
 """
 
 from __future__ import annotations
@@ -37,6 +41,27 @@ AMENDABLE = {
     "src/pe_model/prove.py": "D-47: two lines of the report's text reworded",
 }
 
+# The project's name now, and in the first freeze (D-48).
+PROJECT, PROJECT_AT_V1 = "friction", "pe-stake-model"
+
+
+def named_as_in_v1(name: str, text: str, now: str = PROJECT, then: str = PROJECT_AT_V1) -> str:
+    """`pyproject.toml` or `uv.lock` with the project's name as the first freeze had it.
+
+    The lock lists its packages in name order, so the project's entry is also put back in
+    its place. Every other file is returned unchanged.
+    """
+    ours, theirs = f'name = "{now}"\n', f'name = "{then}"\n'
+    if name == "pyproject.toml":
+        return text.replace(ours, theirs, 1)
+    if name == "uv.lock":
+        gap = "\n\n[[package]]\n"
+        head, *entries = text.rstrip("\n").split(gap)
+        entries = [theirs + e[len(ours) :] if e.startswith(ours) else e for e in entries]
+        entries.sort(key=lambda entry: entry.split('"', 2)[1])  # stable: by package name only
+        return gap.join([head, *entries]) + "\n"
+    return text
+
 
 def logic_hash(name: str, text: str) -> str:
     """A hash of what a file does, not of how it is written."""
@@ -66,7 +91,7 @@ def v1_logic() -> dict[str, str]:
 
 def current_logic() -> dict[str, str]:
     return {
-        name: logic_hash(name, (ROOT / name).read_text())
+        name: logic_hash(name, named_as_in_v1(name, (ROOT / name).read_text()))
         for name in v1_logic()
         if (ROOT / name).exists()
     }
@@ -97,6 +122,28 @@ def test_comments_and_layout_do_not_count_but_logic_does() -> None:
     assert logic_hash("m.py", a) != logic_hash("m.py", c)
     assert logic_hash("c.yaml", "a: 1  # note\n") == logic_hash("c.yaml", "# top\na: 1\n")
     assert logic_hash("c.yaml", "a: 1\n") != logic_hash("c.yaml", "a: 2\n")
+
+
+def test_the_project_name_does_not_count_but_a_dependency_does() -> None:
+    def lock(*entries: str) -> str:
+        return "version = 1\n\n" + "\n\n".join(f"[[package]]\n{e}" for e in entries) + "\n"
+
+    def project(name: str) -> str:
+        return f'name = "{name}"\nsource = {{ editable = "." }}'
+
+    attrs, numpy = 'name = "attrs"\nversion = "25.4"', 'name = "numpy"\nversion = "2.3"'
+    then = lock(attrs, numpy, project("old-name"))
+    now = lock(attrs, project("new-name"), numpy)
+    assert named_as_in_v1("uv.lock", now, "new-name", "old-name") == then
+    upgraded = now.replace('"2.3"', '"2.4"')
+    assert named_as_in_v1("uv.lock", upgraded, "new-name", "old-name") != then
+
+    then = '[project]\nname = "old-name"\ndependencies = ["numpy"]\n'
+    now = then.replace("old-name", "new-name")
+    assert named_as_in_v1("pyproject.toml", now, "new-name", "old-name") == then
+    widened = now.replace('["numpy"]', '["numpy", "scipy"]')
+    assert named_as_in_v1("pyproject.toml", widened, "new-name", "old-name") != then
+    assert named_as_in_v1("src/pe_model/freeze.py", now, "new-name", "old-name") == now
 
 
 def test_an_edit_to_a_frozen_model_file_is_caught(monkeypatch: pytest.MonkeyPatch) -> None:

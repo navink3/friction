@@ -1,7 +1,7 @@
 # Example output: the small synthetic world (30 funds, seed 7)
 
 What `python train.py --data data/synth/small-seed7` writes, copied here so the reports can
-be read without running anything. The run was made on the frozen code (`spec-frozen-v5`).
+be read without running anything. The run was made on the frozen code (`spec-frozen-v6`).
 
 - [validation-report.md](validation-report.md): what the selection rules chose and how the
   model scored on the validation window.
