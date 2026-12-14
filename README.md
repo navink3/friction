@@ -1,4 +1,4 @@
-# pe-stake-model
+# friction
 
 A model that values a limited partner's stake in a private fund every day instead of once a
 quarter.
