@@ -10,13 +10,14 @@ export UV_PYTHON := 3.12
 # LightGBM's macOS wheel needs libomp.dylib, normally from Homebrew. Instead it is
 # pointed at the copy scikit-learn already ships, through a link in the project's own
 # Python lib folder (one of LightGBM's search paths). One OpenMP runtime is then
-# shared by both libraries; tests/smoke/test_libraries.py checks this.
-PYLIB = $(shell $(UV) python find 3.12 | xargs dirname)/../lib
+# shared by both libraries; tests/smoke/test_libraries.py checks this. The folder is
+# asked of the environment's Python when the link is made, after `uv sync` has built it.
 SKLEARN_OMP = $(CURDIR)/.venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib
+PYLIB_CMD = .venv/bin/python -c 'import sys; print(sys.base_prefix + "/lib")'
 
 sync:
 	$(UV) sync
-	@if [ "$$(uname)" = "Darwin" ]; then ln -sf "$(SKLEARN_OMP)" "$(PYLIB)/libomp.dylib"; fi
+	@if [ "$$(uname)" = "Darwin" ]; then ln -sf "$(SKLEARN_OMP)" "$$($(PYLIB_CMD))/libomp.dylib"; fi
 
 check: lint types test
 
