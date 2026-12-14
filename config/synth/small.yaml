@@ -1,0 +1,9 @@
+# Small synthetic profile: fast enough for the test suite.
+# Covers all three planted stress windows (2008-09, 2020, 2022).
+start: "2006-01-02"
+end: "2024-12-31"
+n_funds: 30
+n_managers: 12
+sectors: [technology, industrials, healthcare]
+comps_per_sector: 4
+n_listed_vehicles: 2

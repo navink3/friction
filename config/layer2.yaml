@@ -1,0 +1,55 @@
+# Layer 2 specification.
+
+solver:
+  bracket: [-0.5, 3.0]      # annual required returns searched by Brent's method
+
+pacing:
+  # Used when a strategy has too few reported quarters to fit its own pacing.
+  defaults: {rc: 0.25, rc_post: 0.05, growth: 0.08, life: 12.0, bow: 2.5, ip_years: 5.0,
+             min_quarters: 40}
+
+scenarios:
+  growth_shift: 0.04        # downside / upside value growth, per year
+  life_shift: 2.0           # downside slower exits, upside faster (years)
+
+# Rule-based fallback (docs/spec/layer2-fallback.md, decided 29 Nov 2026).
+fallback:
+  gap: {buyout: 0.0241, growth: 0.0568, venture: 0.0509, private_credit: 0.0483,
+        real_estate: 0.0933, infrastructure: 0.0213}
+  sigma: {buyout: 0.03, growth: 0.05, venture: 0.06, private_credit: 0.03,
+          real_estate: 0.05, infrastructure: 0.03}
+  hy_calm: 0.035
+  k_hy: 1.08                 # = 2.7 / (6.0 - 3.5); recomputed by the same formula in the audit
+  ref_stress: 0.027          # the 2022 trough add-on both terms are set to reproduce
+  lpe_calm_start: "2015-01-01"
+  lpe_calm_end: "2019-12-31"
+  lpe_ref_start: "2022-07-01"
+  lpe_ref_end: "2022-12-31"
+
+hierarchical:
+  strategy_sd: 0.05
+  vintage_sd: 0.02
+  slope_sd: 0.02
+  sigma_sd: 0.05
+  nu: 4                      # Student-t errors: a few trades are far off
+  warmup: 500
+  samples: 500
+  seed: 20261129
+
+pricer:
+  draws: 4000
+  seed: 20261129
+
+# Selection rule for the required return (src/pe_model/layer2/model.py): candidates are
+# fitted on the earlier trades known at fit time and scored on the latest share of them.
+selection:
+  validation_share: 0.3
+
+# Listed private-equity vehicles pooled into the hierarchical model.
+listed:
+  pool: true
+  duration_years: 5.0        # converts a listed discount into an annual return gap
+
+# Standardised features are capped at this many standard deviations inside linear models
+# and networks (winsorise only inside linear models).
+winsorise_z: 5.0

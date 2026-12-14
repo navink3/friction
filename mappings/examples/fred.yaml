@@ -1,0 +1,74 @@
+# Example mapping: public macro series from FRED (https://fred.stlouisfed.org), one CSV per
+# series as downloaded from the series' own page (D-11).
+#
+#   pe-model ingest --mapping mappings/examples/fred.yaml --raw <folder of CSVs> --out data/<dataset>
+#
+# Nothing here downloads anything: fetch the files yourself and put them in the raw folder.
+# Before use, check each file's header against `columns` below. This mapping expects the
+# date column to be named `observation_date` and the value column to carry the series code.
+# A day with no value may be written as `.` or left empty; both are handled.
+#
+# Two assumptions, both written to the dataset's intake log:
+# - Publication time. The files do not carry it. Daily series are taken as known one day
+#   after the day they describe; the weekly financial-conditions index five days after.
+# - Revisions. A plain download holds today's version of history. Yields, spreads and the
+#   volatility index are not revised. The financial-conditions index is re-estimated every
+#   week, so for a strict point-in-time history take its vintages (ALFRED) and map their
+#   publication dates with `known_at: {column: ...}` instead.
+#
+# `instruments.csv` is written by hand: one row per series below, with the columns
+# instrument_id, kind, name, tenor_years, rating, as_of (any date before the first value).
+
+source: fred
+kind: real
+timezone: America/New_York
+default_time: "17:00"
+files:
+  - path: instruments.csv
+    table: instruments
+    columns: {instrument_id: instrument_id, kind: kind, name: name,
+              tenor_years: tenor_years, rating: rating, as_of: as_of}
+    known_at: {same_as_as_of: true}
+
+  - path: DGS10.csv               # 10-year Treasury yield, percent
+    table: market_series
+    columns: {as_of: observation_date, value: DGS10}
+    constants: {instrument_id: RATE-UST10Y, field: level, unit: decimal}
+    missing: ["."]
+    drop_empty: [value]
+    percent: [value]
+    known_at: {lag_days: 1}
+
+  - path: DFII10.csv              # 10-year inflation-indexed Treasury yield, percent
+    table: market_series
+    columns: {as_of: observation_date, value: DFII10}
+    constants: {instrument_id: RATE-REAL10Y, field: level, unit: decimal}
+    missing: ["."]
+    drop_empty: [value]
+    percent: [value]
+    known_at: {lag_days: 1}
+
+  - path: BAMLH0A0HYM2.csv        # US high-yield option-adjusted spread, percent
+    table: market_series
+    columns: {as_of: observation_date, value: BAMLH0A0HYM2}
+    constants: {instrument_id: SPRD-HY, field: level, unit: decimal}
+    missing: ["."]
+    drop_empty: [value]
+    percent: [value]
+    known_at: {lag_days: 1}
+
+  - path: VIXCLS.csv              # volatility index, index points
+    table: market_series
+    columns: {as_of: observation_date, value: VIXCLS}
+    constants: {instrument_id: VOL-VIX, field: level, unit: index}
+    missing: ["."]
+    drop_empty: [value]
+    known_at: {lag_days: 1}
+
+  - path: NFCI.csv                # national financial conditions index, weekly
+    table: market_series
+    columns: {as_of: observation_date, value: NFCI}
+    constants: {instrument_id: FCI-NFCI, field: level, unit: index}
+    missing: ["."]
+    drop_empty: [value]
+    known_at: {lag_days: 5}

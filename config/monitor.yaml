@@ -1,0 +1,20 @@
+# Continuous evaluation (docs/guides/evaluation-rubric.md, Uses 2 and 3): how kept
+# valuation records meet the truths that arrive later, and the review levels of the
+# scorecard. The acceptance thresholds themselves stay in thresholds.yaml and the beaten
+# rule and the error-correlation limit in cutoffs.yaml; the scorecard reads them from there.
+# The levels below are review levels set on 12 Dec 2026 (D-46) and not yet tested on real
+# data. They decide when a person looks again. They change no value, band or status the
+# model emits.
+
+matching:
+  max_gap_days: 7            # a record stands for a truth dated at most this many days later
+
+recent_quarters: 8           # the scorecard's short window, the length of the test window
+
+triggers:
+  p_below: 0.05              # leakage, bias and Kupiec tests
+  bias_min_dates: 20         # valuation dates before mean signed error is read
+
+outside:
+  answer_rate_min: 0.99      # K4: share of requests answered in form
+  disagreement_min_events: 10  # K8: events on each side before the comparison is read

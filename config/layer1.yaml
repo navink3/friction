@@ -1,0 +1,118 @@
+# Layer 1 specification. Frozen; any change after that is logged.
+
+unsmoothing:
+  kind: glm              # glm, falling back to geltner when the fit cannot be inverted
+  min_obs_per_strategy: 40
+
+# Top-down factor model. Factors are quarterly: "return" factors are the
+# log change of a total-return index, "change" factors the change of a level.
+# `lags` are Dimson lags in quarters (0 = same quarter).
+factors:
+  market:      {instrument_id: EQ-MKT, field: total_return_index, kind: return}
+  size:        {instrument_id: FAC-SIZE, field: total_return_index, kind: return}
+  vc:          {instrument_id: IDX-VC, field: total_return_index, kind: return}
+  reit:        {instrument_id: IDX-REIT, field: total_return_index, kind: return}
+  infra:       {instrument_id: IDX-INFRA, field: total_return_index, kind: return}
+  loans:       {instrument_id: IDX-LL, field: total_return_index, kind: return}
+  hy_change:   {instrument_id: SPRD-HY, field: level, kind: change}
+  rate_change: {instrument_id: RATE-UST10Y, field: level, kind: change}
+  real_change: {instrument_id: RATE-REAL10Y, field: level, kind: change}
+
+strategy_factors:
+  buyout:         {market: [0, 1, 2], size: [0], hy_change: [0]}
+  growth:         {market: [0, 1, 2], rate_change: [0]}
+  venture:        {vc: [0, 1, 2, 3, 4]}
+  private_credit: {loans: [0, 1], hy_change: [0]}
+  real_estate:    {reit: [0, 1, 2], real_change: [0]}
+  infrastructure: {infra: [0, 1, 2], real_change: [0]}
+
+factor_model:
+  min_obs_per_fund: 12       # Dimson regression per fund needs this many quarters
+  hac_maxlags: 2
+  hierarchical:
+    # Partial pooling: fund betas ~ Normal(strategy mean + vintage-bucket offset, tau).
+    vintage_bucket_years: 5
+    prior_beta_sd: 1.0
+    prior_tau_sd: 0.5
+    prior_sigma_sd: 0.2
+    warmup: 500
+    samples: 500
+    chains: 1
+    seed: 20261129
+
+# Holdings sub-models. Priors, not fitted: each is listed in
+# logs/assumptions.md, and conformal calibration corrects bands built on them.
+holdings:
+  idio_vol: {buyout: 0.25, growth: 0.25, venture: 0.50, real_estate: 0.10, infrastructure: 0.06}
+  default_ownership: {buyout: 0.70, growth: 0.70, real_estate: 0.75, venture: 0.12}
+  max_elasticity: 10.0
+  mark_noise_sd: 0.03
+  credit:
+    spread_index: SPRD-HY
+    ref_rate_offset: -0.01   # stand-in for a floating reference rate when no series exists
+    spread_uncertainty: 0.20
+    base_log_var: 0.0004
+    non_accrual_log_var: 0.04
+    recovery: {first_lien: 0.65, unitranche: 0.55, second_lien: 0.40, mezzanine: 0.30,
+               subordinated: 0.25, default: 0.50}
+  infrastructure:
+    rate_series: RATE-UST10Y
+    rate_uncertainty: 0.005
+    idio_vol: 0.06
+    fallback_premium: 0.05
+  marking:
+    # Manager effect: log(exit proceeds / marked-forward value one quarter earlier),
+    # shrunk toward the strategy mean with this many pseudo-observations.
+    shrinkage_pseudo_obs: 4
+    min_exits_per_strategy: 5
+  venture_haircut:
+    prior: 1.0
+    prior_weight: 5          # pseudo-exits at the prior
+
+# Terms used when a fund's terms are missing; every use is recorded as an imputation.
+waterfall_defaults:
+  carry: 0.20
+  hurdle: 0.08
+  compounding: compound
+  catch_up: 1.0
+  carry_type: whole_fund
+
+# State-space filter. Linear and Gaussian first.
+filter:
+  nav_weights: factor_lags   # or unsmoothing (autocorrelation-based weights)
+  nav_obs_sd: 0.04            # reported NAV noise around its smoothed reading of the state
+  initial_log_sd: 0.15        # uncertainty of the first state, set from a smoothed NAV
+  default_quarterly_sigma: 0.08
+  bottom_up_floor_sd: 0.05    # model error added to the holdings' own variance
+  calibrate_noise: true       # choose NAV noise and shock scale by likelihood, per strategy
+  particle:
+    strategies: [venture]   # used only where the Gaussian check fails and it beats Kalman
+    n: 2000
+    nu: 4.0                 # Student-t degrees of freedom for quarterly shocks
+    seed: 20261129
+  noise_grid:
+    nav_obs_sd: [0.01, 0.02, 0.04, 0.08, 0.16]
+    q_scale: [0.25, 0.5, 1.0, 2.0]
+
+# Tier 3 peer nowcast: a fund without reported NAV is valued as its cohort.
+peer:
+  vintage_windows: [2, 4, 8]   # widened in turn until the cohort is big enough; then all
+  min_cohort: 3
+  age_tolerance_years: 0.5   # a peer's report counts if within this of the fund's age
+
+# Independent revaluation: ladders for EV/revenue and cap rates. The ladder's
+# rung is chosen on the first fit and then once every `reselect_every_fits` fits; the chosen
+# rung is refitted at every fit.
+independent:
+  min_rows: 200
+  reselect_every_fits: 4
+  disagreement_weight: 0.5    # share of the squared log gap added to the holding's variance
+  flag_log_gap: 0.5           # |log(mark-forward / independent)| above this flags for review
+
+# Layer 1 correction network (D-07): bounded, penalised toward zero, ensemble of seeds.
+correction:
+  bound: 0.20      # largest correction, in log value (about ±20%)
+  l2: 0.001
+  refit_every_fits: 4   # the network is retrained every this many quarterly fits
+  # Inputs, all known at the valuation time (src/pe_model/layer1/corrected.py, FEATURES).
+  # Target: log(unsmoothed NAV, adjusted by the exit-estimated manager effect / estimate).

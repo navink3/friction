@@ -1,0 +1,23 @@
+# Acceptance thresholds, fixed before any real data is seen.
+# Any later change is recorded in logs/decisions.md with its reason.
+
+layer1:
+  mae_vs_b2_max_ratio: 0.80        # MAE at least 20% below B2
+  signed_error_p_min: 0.05         # mean signed error not significantly different from zero
+  coverage_80: [0.77, 0.83]        # 80% band covers 77% to 83%
+  leakage_p_min: 0.05              # leakage-test coefficients jointly insignificant
+  pinball_below_baseline: true
+  realised_leakage_below_b2: true
+
+scoring:
+  # Events where the truth is below this share of commitments are left out of
+  # percentage errors: a near-liquidated fund's tiny NAV makes percentages meaningless.
+  min_truth_share_of_commitments: 0.02
+
+# Tolerances for the synthetic recovery checks, written before they first run.
+synthetic:
+  unsmoothing_vol_recovery_rel: 0.20
+  solver_required_return_abs: 0.0025
+  learned_required_return_mae_max: 0.01
+  filter_tracking_mae_vs_b2_max_ratio: 0.80
+  coverage_80: [0.77, 0.83]

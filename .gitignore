@@ -1,0 +1,24 @@
+# uv's Python, download cache and the project environment
+.uv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Generated data and fitted models (rebuilt from seed and config)
+data/
+artifacts/
+
+# macOS
+.DS_Store
+
+# Editor settings
+.vscode/
+
+# Fitted runs (real data must never be committed)
+runs/

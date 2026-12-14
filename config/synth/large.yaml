@@ -1,0 +1,8 @@
+# Large synthetic profile: the full walk-forward proof (`pe-model prove`).
+start: "2000-01-03"
+end: "2025-12-31"
+n_funds: 300
+n_managers: 80
+sectors: [technology, industrials, healthcare, consumer, services, energy]
+comps_per_sector: 8
+n_listed_vehicles: 4

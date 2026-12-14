@@ -1,0 +1,128 @@
+{
+  "as built (D-28 proposal): rules on unsmoothed+manager, network kept": {
+    "all": {
+      "mae": 0.13616503172076846,
+      "mean_signed": 0.052730337089250345,
+      "coverage": 0.7049463853337945,
+      "realised_bps": 278.3288467883709,
+      "leakage_p": 2.1573595341313016e-08
+    },
+    "test": {
+      "mae": 0.14237074873366273,
+      "mean_signed": 0.0844256682402344,
+      "coverage": 0.6698762035763411,
+      "realised_bps": 346.6528822899929
+    },
+    "tier 1-2": {
+      "mae": 0.1359361836807508,
+      "mean_signed": 0.052498148566596806,
+      "coverage": 0.706049485024269,
+      "realised_bps": 278.4352282047954
+    }
+  },
+  "same routes, no network, calibrated on unsmoothed NAV": {
+    "all": {
+      "mae": 0.13620682433382866,
+      "mean_signed": 0.04793496347582262,
+      "coverage": 0.7190130289403898,
+      "realised_bps": -8.470588029317971,
+      "leakage_p": 2.051548293969019e-05
+    },
+    "test": {
+      "mae": 0.1418307329630142,
+      "mean_signed": 0.0760079866514954,
+      "coverage": 0.7427785419532325,
+      "realised_bps": 128.26946124303444
+    },
+    "tier 1-2": {
+      "mae": 0.13597909903633223,
+      "mean_signed": 0.0475739490802032,
+      "coverage": 0.720729252989227,
+      "realised_bps": -9.902573929184525
+    }
+  },
+  "Layer 1 everywhere, no network, calibrated on unsmoothed NAV": {
+    "all": {
+      "mae": 0.13521353581456622,
+      "mean_signed": 0.02460228165630658,
+      "coverage": 0.760867058687882,
+      "realised_bps": -87.10298425225504,
+      "leakage_p": 0.002095812713933502
+    },
+    "test": {
+      "mae": 0.13167089447713384,
+      "mean_signed": 0.05260332161841227,
+      "coverage": 0.7606602475928473,
+      "realised_bps": 47.66340076962282
+    },
+    "tier 1-2": {
+      "mae": 0.13495912620195352,
+      "mean_signed": 0.023614443712336775,
+      "coverage": 0.7632295489522908,
+      "realised_bps": -88.95674751171747
+    }
+  },
+  "Layer 1 everywhere, no network, calibrated on reported NAV": {
+    "all": {
+      "mae": 0.13521353581456622,
+      "mean_signed": 0.02460228165630658,
+      "coverage": 0.7382681886313848,
+      "realised_bps": -87.10298425225504,
+      "leakage_p": 0.002095812713933502
+    },
+    "test": {
+      "mae": 0.13167089447713384,
+      "mean_signed": 0.05260332161841227,
+      "coverage": 0.7331499312242091,
+      "realised_bps": 47.66340076962282
+    },
+    "tier 1-2": {
+      "mae": 0.13495912620195352,
+      "mean_signed": 0.023614443712336775,
+      "coverage": 0.7408547413282822,
+      "realised_bps": -88.95674751171747
+    }
+  },
+  "Layer 1 everywhere, no network, calibrated on unsmoothed+manager": {
+    "all": {
+      "mae": 0.13521353581456622,
+      "mean_signed": 0.02460228165630658,
+      "coverage": 0.7578692493946732,
+      "realised_bps": -87.10298425225504,
+      "leakage_p": 0.002095812713933502
+    },
+    "test": {
+      "mae": 0.13167089447713384,
+      "mean_signed": 0.05260332161841227,
+      "coverage": 0.7138927097661623,
+      "realised_bps": 47.66340076962282
+    },
+    "tier 1-2": {
+      "mae": 0.13495912620195352,
+      "mean_signed": 0.023614443712336775,
+      "coverage": 0.7595596069610513,
+      "realised_bps": -88.95674751171747
+    }
+  },
+  "v1 rule routes (L1 infra, venture; B2 else), calibrated on unsmoothed NAV": {
+    "all": {
+      "mae": 0.13514475390390182,
+      "mean_signed": -0.0056475987011252796,
+      "coverage": 0.7153234175025942,
+      "realised_bps": 474.50403351289856,
+      "leakage_p": 3.327760559362639e-05
+    },
+    "test": {
+      "mae": 0.117659927977659,
+      "mean_signed": 0.019005721300676615,
+      "coverage": 0.7317744154057771,
+      "realised_bps": 321.3452255068743
+    },
+    "tier 1-2": {
+      "mae": 0.1348884964916389,
+      "mean_signed": -0.00744808807922899,
+      "coverage": 0.7167041553214158,
+      "realised_bps": 475.66268163171776
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# Backtest harness settings (docs/spec/splits.md).
+splits:
+  test_quarters: 8          # the most recent two years, looked at once
+  validation_quarters: 8
+  embargo_quarters: 1
+  rolling_window_quarters: 20
+
+# Public information the leakage test regresses errors on.
+# Windows are business days ending at the valuation time.
+leakage_features:
+  market_1d: {instrument_id: EQ-MKT, field: total_return_index, kind: return, days: 1}
+  market_5d: {instrument_id: EQ-MKT, field: total_return_index, kind: return, days: 5}
+  market_1q: {instrument_id: EQ-MKT, field: total_return_index, kind: return, days: 63}
+  market_1m: {instrument_id: EQ-MKT, field: total_return_index, kind: return, days: 21}
+  strategy_1q: {strategy_index: true, kind: return, days: 63}
+  hy_change_1q: {instrument_id: SPRD-HY, field: level, kind: change, days: 63}
+
+# Horizons of the leakage test (intraday waits for a live feed, D-19).
+leakage_horizons:
+  daily: [market_1d]
+  weekly: [market_5d]
+  quarterly: [market_1q, market_1m, strategy_1q, hy_change_1q]
+
+# Simulated venue for realised leakage L. Flows depend only on public
+# information and a fixed seed, so every model faces the same flows. Holders sell to the
+# pool after market falls (stale-price arbitrage) plus random flow.
+venue:
+  seed: 20261129
+  informed_loading: 0.5     # share of NAV sold per unit of prior-quarter market fall
+  noise_sd: 0.02            # random flow, share of NAV

@@ -1,0 +1,154 @@
+# The settings of every learned model, the ranges searched, the classifiers, the
+# challengers and the evaluation (D-32 to D-44). Any change after the freeze is logged in
+# logs/decisions.md.
+
+# The model ladder, as `ml/ladder.py` reads it. These are the values of
+# `spec-frozen-v2` (D-32): moving them here changed no prediction (tests/ml/test_ladder_settings.py).
+ladder:
+  folds: 5                                            # grouped k-fold, by company
+  ridge_alphas: {log10_from: -3, log10_to: 3, n: 13}  # searched by inner cross-validation
+  lasso_n_alphas: 30                                  # searched by inner cross-validation
+  elastic_net: {l1_ratio: [0.2, 0.5, 0.8], n_alphas: 30}
+  linear_max_iter: 20000
+  tree: {min_samples_leaf: 20}
+  bagging: {n_estimators: 50, min_samples_leaf: 10}
+  forest: {n_estimators: 200, min_samples_leaf: 5}
+  boosting: {n_estimators: 400, learning_rate: 0.05}
+  network: {hidden: [64, 32], dropout: 0.1, l1: 1.0e-5, l2: 1.0e-4, epochs: 200,
+            batch_size: 32, patience: 20}
+  random_state: 0
+
+# Hyperparameter search (evaluate/search.py), run once at the lock on the training window.
+# Each range is listed from the simplest value to the most complex. Every setting drawn is
+# scored by inner grouped k-fold inside each outer fold; of the settings within one
+# standard error of the best, the one with the lowest total position in these lists wins
+# (the one-standard-error rule). A tuned setting is reported beside the frozen one and
+# replaces it only by D-35.
+search:
+  outer_folds: 5
+  inner_folds: 3
+  grid_max: 60            # a space with at most this many settings is searched in full
+  random_draws: 40        # otherwise this many settings are drawn, with `seed`
+  seed: 0
+  space:
+    tree:
+      min_samples_leaf: [100, 50, 20, 10, 5]
+      max_depth: [3, 5, 8, null]
+    bagging:
+      n_estimators: [25, 50, 100, 200]
+      min_samples_leaf: [20, 10, 5, 2]
+      max_samples: [0.5, 0.8, 1.0]
+    forest:
+      n_estimators: [100, 200, 500]
+      min_samples_leaf: [20, 10, 5, 2, 1]
+      max_features: [0.33, 0.5, 1.0]
+    boosting:
+      n_estimators: [100, 200, 400, 800]
+      learning_rate: [0.01, 0.03, 0.05, 0.1]
+      num_leaves: [7, 15, 31]
+      min_child_samples: [50, 20, 10]
+      subsample: [0.7, 1.0]
+      reg_lambda: [10.0, 1.0, 0.0]
+    network:
+      hidden: [[32], [64, 32], [128, 64, 32]]
+      dropout: [0.3, 0.2, 0.1, 0.0]
+      l2: [1.0e-3, 1.0e-4, 1.0e-5]
+      batch_size: [64, 32, 16]
+      loss: [mae, huber]     # D-40: Huber is the fallback when MAE trains unstably
+  huber_delta: 1.0           # in standard deviations of the target (the network scales it)
+
+# Classifiers (D-33; evaluate/classifiers.py). Rungs climb in order and a rung replaces the
+# current one only if it beats it on Brier loss by `cutoffs.beaten`, as in the ladder.
+# A calibrated probability above the training rows' base rate is called positive (for rare
+# events a cut-off of one half would call almost nothing positive).
+classifiers:
+  folds: 5                     # k-fold grouped by company, or by manager for fund tasks
+  horizon_quarters: 4          # write-off and non-accrual: within this many quarters
+  min_positives: 20            # fewer positive training cases: the task is "not testable"
+  min_positive_groups: 20      # nor if they come from fewer companies (managers): the
+                               # repeated reports of one default are one event, not many
+  min_rows: 200
+  group_rate_prior_rows: 10    # a grade's rate is shrunk to the base rate by this many rows
+  network_min_rows: 10000      # the network rung joins only above this, as in the ladder
+  imbalance: class_weight      # class_weight | smote (resampling inside training folds only)
+  smote_k_neighbors: 5
+  calibration:                 # probability calibration fitted inside each training fold
+    isotonic_min_minority: 250 # isotonic once the rarer class has this many rows, Platt
+                               # below (isotonic overfits a rare class: F-27)
+    inner_folds: 3
+  logit_c: 1.0e6               # effectively unpenalised: the plain logit rung
+  penalised_logit_cs: 20       # grid size for the penalised logit's inverse penalty
+  tree: {min_samples_leaf: 20}
+  bagging: {n_estimators: 50, min_samples_leaf: 10}
+  forest: {n_estimators: 200, min_samples_leaf: 5}
+  boosting: {n_estimators: 300, learning_rate: 0.05, num_leaves: 15, min_child_samples: 20}
+  network: {hidden: [64, 32], dropout: 0.1, l1: 1.0e-5, l2: 1.0e-4, epochs: 200,
+            batch_size: 32, patience: 20, seeds: 5}
+  random_state: 0
+
+# Fund-level benchmark (D-34; evaluate/benchmark.py): the ladder predicting each fund's
+# flow-adjusted log return from its last known NAV to the valuation date.
+benchmark:
+  max_gap_quarters: 3          # training pairs: NAVs at most this far apart
+  folds: 5                     # grouped by manager (docs/spec/splits.md)
+  reselect_every_fits: 4       # the rung is re-chosen every this many quarterly fits
+  min_rows: 200                # fewer training pairs: the benchmark values nothing
+
+# Replicating portfolio of listed cash-flow strips (D-42; evaluate/replicate.py): a
+# cross-check on fund value that reads no reported NAV. Scored beside the model, never used.
+replication:
+  max_age_years: 15            # cash flows after this fund age are left out
+  min_funds: 8                 # funds that must have completed an age-year to estimate it:
+                               # the strategy's own, else pooled over every strategy
+  min_horizon_years: 10        # a strategy whose pattern ends sooner is not valued
+  curve: [RATE-UST10Y]         # government yields (decimal), interpolated by tenor; one
+                               # yield is a flat curve
+
+# Sensitivity surfaces (D-43; evaluate/sensitivity.py): price as a percentage of fair
+# value over a grid of required returns and shifts of exit timing, per strategy.
+sensitivity:
+  required_returns: [0.06, 0.08, 0.10, 0.12, 0.14, 0.16, 0.18, 0.20, 0.22, 0.24]
+  life_shifts_years: [-2, -1, 0, 1, 2]   # exits brought forward (-) or pushed back (+)
+
+# Evaluation (evaluate/metrics.py, evaluate/stat_tests.py, evaluate/decisions.py).
+evaluation:
+  test_alpha: 0.05             # significance level of every diagnostic test, Holm-adjusted
+  within: [0.05, 0.10, 0.20]   # share of estimates within these errors of the truth
+  calibration_bins: 10         # bins of predicted probability in calibration tables
+  stationarity_min_obs: 20
+  vif_high: 10.0               # a variance inflation factor above this is flagged
+  direction_flat: 0.01         # a move within ±1% is "flat" in the direction matrix
+  band_coverage: 0.80          # the band whose misses Kupiec and Christoffersen test
+  overfit_gap: 0.25            # in-sample error this much below out-of-sample is flagged
+  shap_max_rows: 2000          # rows explained per model (the latest validation rows)
+  shap_kernel_background: 100  # training rows sampled as the network's SHAP background
+
+# The full feature lists (D-38, D-41; evaluate/features.py), tested as challengers
+# against the frozen lists by evaluate/challengers.py. Nothing here feeds a valuation.
+features:
+  market_instrument: EQ-MKT    # the equity market a company's beta is measured against
+  rate_instrument: RATE-UST10Y # the yield `rate_beta` is measured against
+  change_periods: 4            # growth, acceleration and trends are over this many periods
+  operating_leverage_cap: 10.0
+  runway_cap_months: 120       # also the value for a company that burns no cash
+  burn_multiple_cap: 10.0      # also the value for a company that burns cash and adds no revenue
+  beta_quarters: 12            # window of quarterly returns behind `market_beta`
+  beta_min_quarters: 8
+  beta_clip: [-1.0, 5.0]
+  rate_beta_clip: [-50.0, 50.0]   # log value change per unit of yield (0.01 = one point)
+  cyclicality_clip: [-5.0, 5.0]
+  full_exit_share: 0.99        # a realisation of at least this share counts as a full exit
+  marking_gap_days: 180        # exit proceeds are compared with the mark this long before
+  marking_gap_prior_exits: 4   # a manager's mean gap is shrunk to zero by this many exits
+
+# Challengers on the company tables (D-38 to D-40; evaluate/challengers.py). Each is
+# compared with the frozen design on the same rows and is eligible only by D-35.
+challengers:
+  # "Quantile transform of level features; standardisation of ratios".
+  # The level features of each table; every other feature is standardised.
+  levels:
+    multiples: [log_revenue, y10]
+    cap_rate: [real_yield, walt_years]
+  quantile_max_quantiles: 1000
+  ebitda_min_rows: 200         # fewer profitable company-periods: EV/EBITDA is not testable
+  layer2_min_trades: 40        # fewer labelled trades: the feature challenger is not testable

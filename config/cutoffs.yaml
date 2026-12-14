@@ -1,0 +1,47 @@
+# Cut-offs decided 29 Nov 2026 (docs/spec/cutoffs.md) and frozen with the specification.
+# Any later change is recorded in logs/decisions.md with its reason.
+
+model_selection:
+  layer2_learned_min_trades_per_strategy: 50
+  layer2_boosted_min_trades: 2000
+  layer2_network_min_trades: 2000
+  layer1_correction_min_truth_events: 500
+  layer1_correction_min_exits: 100
+  multiples_network_min_company_periods: 10000
+  particle_filter:
+    jarque_bera_p_below: 0.01
+    excess_kurtosis_above: 3.0
+  stack_max_error_correlation: 0.7
+
+beaten:
+  diebold_mariano_p_below: 0.05
+  min_relative_loss_reduction: 0.02
+
+circuit_breakers:
+  staleness_days: {wide_band: 200, halt: 365}
+  proxy_move_vol_units: {wide_band: 2.5, halt: 4.0}
+  band_width_vs_median: {wide_band: 1.5, halt: 3.0}
+  tier3_status: wide_band
+  fallback_status: wide_band
+  # A fund past first close + term + extensions with no NAV for longer than the staleness
+  # halt is treated as wound up: its stakes are listed, not quoted (logs/assumptions.md A-13).
+  wound_up_requires_past_term: true
+
+flow_signal:
+  one_way_share_of_units: 0.05
+
+reporting:
+  data_tier_rule: largest_nav_share
+  leakage_test_p_below: 0.05
+  leakage_min_dates: 20         # distinct valuation dates the leakage regression needs
+  leakage_horizons: [intraday, daily, weekly]
+  stress_periods:
+    - [2008-07-01, 2009-12-31]
+    - [2020-01-01, 2020-06-30]
+    - [2022-01-01, 2022-12-31]
+  network_ensemble_seeds: 5
+  adaptive_conformal_step: 0.005
+  conformal_min_group: 50       # scores a group needs before it is calibrated on its own
+  rolling_window_quarters: 20
+  test_holdout_quarters: 8
+  validation_quarters: 8

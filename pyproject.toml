@@ -1,0 +1,73 @@
+[project]
+name = "pe-stake-model"
+version = "0.1.0"
+description = "Continuous fair value and tradeable price for limited-partner stakes in private funds"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "statsmodels",
+    "scikit-learn",
+    "linearmodels",
+    "numpy-financial",
+    "imbalanced-learn",
+    "pandera",
+    "pyarrow",
+    "pydantic>=2",
+    "pyyaml",
+    "joblib",
+    "matplotlib",
+    "seaborn",
+]
+
+[project.scripts]
+pe-model = "pe_model.cli:main"
+
+[dependency-groups]
+bayes = ["numpyro", "jax"]
+trees = ["lightgbm", "shap", "mapie"]
+nn = ["tensorflow", "keras"]
+dev = ["pytest", "pytest-xdist", "hypothesis", "ruff", "mypy", "pandas-stubs", "types-PyYAML"]
+
+[tool.uv]
+default-groups = ["bayes", "trees", "nn", "dev"]
+
+[tool.uv.build-backend]
+module-name = "pe_model"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "PD", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "PD008"]  # PD008: .at is the right tool for scalars
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["pe_model"]
+mypy_path = "src"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "smoke: library smoke tests (toy fits)",
+    "recovery: recovery tests on synthetic data",
+    "slow: takes more than a few seconds",
+]
+filterwarnings = ["ignore::DeprecationWarning:jax.*", "ignore::DeprecationWarning:tensorflow.*"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/pe_model/spec_doc.py" = ["E501"]  # Markdown table rows cannot be wrapped

@@ -1,0 +1,23 @@
+# How `pe-model fit` turns a dataset into a fitted model.
+
+# How each strategy is valued (D-30, decided 4 Dec 2026):
+#   layer1_everywhere - every strategy on the return-index Kalman filter, no correction
+#                       network, no particle filter; the baselines are reported beside it
+#   rules             - the per-strategy rules of `run.selection` (D-26), scored against
+#                       `selection_truth`
+# On real data no truth can make the rules' choices without inheriting a proxy's bias
+# (F-20, F-25), so the rules run and are logged for information only.
+routing: layer1_everywhere
+
+# The fund-level truth the band is calibrated on (and the rules are scored against when
+# `routing: rules`); D-28. One of:
+#   reported_nav            - the NAV as reported (smoothed, late)
+#   unsmoothed_nav          - reported NAV unsmoothed by the fitted smoothing model
+#   unsmoothed_nav_manager  - the above, adjusted by the manager marking effect from exits
+#                             (biased +5.1% against the true value on the large profile, F-25)
+# Every metric is also reported against each of the others.
+selection_truth: unsmoothed_nav
+
+# Everything the fit sees is what was known before the test window opens: the test window
+# (the most recent `backtest.splits.test_quarters`) is scored only by `pe-model final-report`.
+lock: start_of_test_window

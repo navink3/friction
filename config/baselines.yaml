@@ -1,0 +1,18 @@
+# Baselines B0-B2.
+# B2 multiplies the reported NAV by the return of the strategy's public index since the NAV
+# date. Broad indices are a fallback in the model but are exactly what B2 is.
+strategy_index:
+  buyout: {instrument_id: EQ-MKT, field: total_return_index}
+  growth: {instrument_id: EQ-MKT, field: total_return_index}
+  venture: {instrument_id: IDX-VC, field: total_return_index}
+  private_credit: {instrument_id: IDX-LL, field: total_return_index}
+  real_estate: {instrument_id: IDX-REIT, field: total_return_index}
+  infrastructure: {instrument_id: IDX-INFRA, field: total_return_index}
+
+# Flow types that move NAV in the roll-forward. Management fees and fund expenses that
+# limited partners pay in are passed to the manager and do not add to NAV; a fund that
+# pays fees out of its own assets (no fee flows reported) has its fee accrued from terms.
+rollforward:
+  add: [capital_call]
+  subtract: [distribution]
+  accrue_fees_when_no_fee_flows: true

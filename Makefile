@@ -1,0 +1,41 @@
+# Every target runs inside the project's own environment.
+# uv keeps its Python and its download cache under .uv/ in this folder (see uv.toml).
+UV ?= uv
+export UV_PYTHON_INSTALL_DIR := $(CURDIR)/.uv/python
+export UV_PYTHON_INSTALL_BIN := 0
+export UV_PYTHON := 3.12
+
+.PHONY: sync check lint types test smoke recovery fmt
+
+# LightGBM's macOS wheel needs libomp.dylib, normally from Homebrew. Instead it is
+# pointed at the copy scikit-learn already ships, through a link in the project's own
+# Python lib folder (one of LightGBM's search paths). One OpenMP runtime is then
+# shared by both libraries; tests/smoke/test_libraries.py checks this.
+PYLIB = $(shell $(UV) python find 3.12 | xargs dirname)/../lib
+SKLEARN_OMP = $(CURDIR)/.venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib
+
+sync:
+	$(UV) sync
+	@if [ "$$(uname)" = "Darwin" ]; then ln -sf "$(SKLEARN_OMP)" "$(PYLIB)/libomp.dylib"; fi
+
+check: lint types test
+
+lint:
+	$(UV) run ruff check .
+	$(UV) run ruff format --check .
+
+types:
+	$(UV) run mypy
+
+test:
+	$(UV) run pytest -q
+
+smoke:
+	$(UV) run pytest -q -m smoke
+
+recovery:
+	$(UV) run pytest -q -m recovery
+
+fmt:
+	$(UV) run ruff format .
+	$(UV) run ruff check --fix .
