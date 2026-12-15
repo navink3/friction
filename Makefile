@@ -1,9 +1,12 @@
 # Every target runs inside the project's own environment.
 # uv keeps its Python and its download cache under .uv/ in this folder (see uv.toml).
+# The environment is built only on that Python, never on one found elsewhere on the
+# machine. After `make sync`, a plain `uv run` uses the environment as built.
 UV ?= uv
 export UV_PYTHON_INSTALL_DIR := $(CURDIR)/.uv/python
 export UV_PYTHON_INSTALL_BIN := 0
 export UV_PYTHON := 3.12
+export UV_PYTHON_PREFERENCE := only-managed
 
 .PHONY: sync check lint types test smoke recovery fmt
 

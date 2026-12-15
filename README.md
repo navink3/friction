@@ -61,7 +61,7 @@ any moment, this model gives two, each with a band around it:
   and a fresh fit.
 - **Everything is logged:** 49 design decisions
   ([logs/decisions.md](logs/decisions.md)), 13 assumptions
-  ([logs/assumptions.md](logs/assumptions.md)) and 35 findings
+  ([logs/assumptions.md](logs/assumptions.md)) and 36 findings
   ([logs/findings.md](logs/findings.md)), including those that went against the model.
 
 ## Results so far (synthetic data only)

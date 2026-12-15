@@ -1,2 +1,8 @@
+# uv's download cache stays in this folder.
 cache-dir = ".uv/cache"
-python-preference = "only-managed"
+# `make sync` installs its own Python under .uv/python and builds the environment on it
+# (the Makefile asks for a uv-managed Python only). A plain `uv run` cannot be told where
+# that Python is from this file, so here uv is allowed to use the environment as it finds
+# it. With "only-managed" it would discard the environment and build another on a Python
+# of its own, without the OpenMP link that LightGBM needs on macOS.
+python-preference = "managed"
