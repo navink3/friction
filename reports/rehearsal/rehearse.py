@@ -43,10 +43,10 @@ VARIANTS = {
 
 def sh(log: Path, *args: str) -> int:
     with log.open("a") as f:
-        f.write(f"\n$ pe-model {' '.join(args)}\n")
+        f.write(f"\n$ friction {' '.join(args)}\n")
         f.flush()
         started = time.time()
-        code = subprocess.call([".venv/bin/pe-model", *args], stdout=f, stderr=subprocess.STDOUT)
+        code = subprocess.call([".venv/bin/friction", *args], stdout=f, stderr=subprocess.STDOUT)
         f.write(f"[exit {code}, {time.time() - started:.0f}s]\n")
     return code
 

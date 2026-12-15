@@ -6,11 +6,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest import B2, evaluate
-from pe_model.layer1 import filter as KF
-from pe_model.layer1.model import IndexFilter
-from pe_model.store import PointInTimeStore, assert_no_lookahead
-from pe_model.synth.generate import generate_profile
+from friction.backtest import B2, evaluate
+from friction.layer1 import filter as KF
+from friction.layer1.model import IndexFilter
+from friction.store import PointInTimeStore, assert_no_lookahead
+from friction.synth.generate import generate_profile
 
 
 def test_kalman_update_equals_the_exact_gaussian_posterior() -> None:
@@ -70,7 +70,7 @@ def test_index_filter_beats_b2_and_leaks_less(data) -> None:  # type: ignore[no-
 
 
 def test_midas_benchmark_never_looks_ahead(data) -> None:  # type: ignore[no-untyped-def]
-    from pe_model.layer1.midas import MidasNowcast, almon
+    from friction.layer1.midas import MidasNowcast, almon
 
     np.testing.assert_allclose(almon([0.0, 0.0]).sum(), 1.0)
     funds = list(data.tables["funds"]["fund_id"])

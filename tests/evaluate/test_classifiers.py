@@ -10,11 +10,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.evaluate import classifiers as C
-from pe_model.evaluate.datasets import Windows, windows
-from pe_model.evaluate.tasks import Task
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.evaluate import classifiers as C
+from friction.evaluate.datasets import Windows, windows
+from friction.evaluate.tasks import Task
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 W = Windows(
     pd.Timestamp("2018-01-01", tz="UTC"),
@@ -90,7 +90,7 @@ def test_column_probability_fills_gaps_with_the_base_rate() -> None:
 
 
 def test_selection_logit_is_the_frozen_first_step() -> None:
-    from pe_model.layer2.required_return import selection_model
+    from friction.layer2.required_return import selection_model
 
     rng = np.random.default_rng(1)
     x = pd.DataFrame(
@@ -192,7 +192,7 @@ def test_every_task_runs_on_synthetic_data(small: Any) -> None:
 
 @pytest.mark.slow
 def test_the_network_rung_fits_and_predicts() -> None:
-    from pe_model.evaluate.nets import ClassifierEnsemble
+    from friction.evaluate.nets import ClassifierEnsemble
 
     t = _planted(n=600)
     m = ClassifierEnsemble(hidden=(8,), epochs=20, seeds=2).fit(t.x.to_numpy(), t.y)

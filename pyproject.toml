@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
-pe-model = "pe_model.cli:main"
+friction = "friction.cli:main"
 
 [dependency-groups]
 bayes = ["numpyro", "jax"]
@@ -35,7 +35,7 @@ dev = ["pytest", "pytest-xdist", "hypothesis", "ruff", "mypy", "pandas-stubs", "
 default-groups = ["bayes", "trees", "nn", "dev"]
 
 [tool.uv.build-backend]
-module-name = "pe_model"
+module-name = "friction"
 
 [build-system]
 requires = ["uv_build>=0.9,<0.14"]
@@ -52,7 +52,7 @@ ignore = ["RUF001", "RUF002", "RUF003", "PD008"]  # PD008: .at is the right tool
 
 [tool.mypy]
 python_version = "3.12"
-packages = ["pe_model"]
+packages = ["friction"]
 mypy_path = "src"
 ignore_missing_imports = true
 warn_unused_ignores = true
@@ -70,4 +70,4 @@ markers = [
 filterwarnings = ["ignore::DeprecationWarning:jax.*", "ignore::DeprecationWarning:tensorflow.*"]
 
 [tool.ruff.lint.per-file-ignores]
-"src/pe_model/spec_doc.py" = ["E501"]  # Markdown table rows cannot be wrapped
+"src/friction/spec_doc.py" = ["E501"]  # Markdown table rows cannot be wrapped

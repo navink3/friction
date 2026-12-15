@@ -8,8 +8,8 @@ from collections.abc import Sequence
 import numpy as np
 import pandas as pd
 
-from pe_model.backtest.interface import POINT
-from pe_model.store import Snapshot
+from friction.backtest.interface import POINT
+from friction.store import Snapshot
 
 
 class TruthValuer:

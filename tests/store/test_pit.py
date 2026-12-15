@@ -8,16 +8,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.contract import coerce
-from pe_model.contract.tables import TABLES
-from pe_model.store import (
+from friction.contract import coerce
+from friction.contract.tables import TABLES
+from friction.store import (
     LookAheadError,
     PointInTimeStore,
     Snapshot,
     assert_no_lookahead,
     perturb_after,
 )
-from pe_model.synth.generate import generate_profile
+from friction.synth.generate import generate_profile
 
 
 @pytest.fixture(scope="module")

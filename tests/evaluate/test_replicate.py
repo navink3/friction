@@ -10,11 +10,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest.harness import nav_events, walk_forward
-from pe_model.backtest.interface import POINT
-from pe_model.evaluate import replicate as R
-from pe_model.store import PointInTimeStore, assert_no_lookahead
-from pe_model.synth.generate import generate_profile
+from friction.backtest.harness import nav_events, walk_forward
+from friction.backtest.interface import POINT
+from friction.evaluate import replicate as R
+from friction.store import PointInTimeStore, assert_no_lookahead
+from friction.synth.generate import generate_profile
 
 AT = pd.Timestamp("2021-01-15", tz="UTC")
 

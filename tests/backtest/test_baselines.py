@@ -5,10 +5,10 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from pe_model.backtest import B0, B1, B2, POINT
-from pe_model.contract import coerce
-from pe_model.store import PointInTimeStore, assert_no_lookahead
-from pe_model.synth.generate import generate_profile
+from friction.backtest import B0, B1, B2, POINT
+from friction.contract import coerce
+from friction.store import PointInTimeStore, assert_no_lookahead
+from friction.synth.generate import generate_profile
 
 CLOSE = "T21:00:00+00:00"
 
@@ -203,9 +203,9 @@ def test_baselines_pass_the_no_lookahead_test() -> None:
 def test_dated_flows_add_up_to_the_rollforward() -> None:
     import numpy as np
 
-    from pe_model.backtest.baselines import dated_flows, rollforward
-    from pe_model.store import PointInTimeStore
-    from pe_model.synth.generate import generate_profile
+    from friction.backtest.baselines import dated_flows, rollforward
+    from friction.store import PointInTimeStore
+    from friction.synth.generate import generate_profile
 
     store = PointInTimeStore(generate_profile("small", 7).tables)
     snap = store.as_known(pd.Timestamp("2021-08-15 12:00", tz="UTC"))

@@ -109,7 +109,7 @@ def test_lightgbm_monotone_quantile_and_shap() -> None:
     """Quantile boosting with constraints goes through MonotoneQuantileBoost (see its docstring)."""
     import shap
 
-    from pe_model.ml.boosting import MonotoneQuantileBoost
+    from friction.ml.boosting import MonotoneQuantileBoost
 
     x, y = _linear_data()
     model = MonotoneQuantileBoost(alpha=0.5, monotone_constraints=[1, 1, 1], n_estimators=50)

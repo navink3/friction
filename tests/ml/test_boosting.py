@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-from pe_model.ml.boosting import MonotoneQuantileBoost, pinball_objective, weighted_quantile
+from friction.ml.boosting import MonotoneQuantileBoost, pinball_objective, weighted_quantile
 
 
 def _data(n: int, seed: int) -> tuple[np.ndarray, np.ndarray]:

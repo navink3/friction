@@ -114,5 +114,5 @@ correction:
   bound: 0.20      # largest correction, in log value (about ±20%)
   l2: 0.001
   refit_every_fits: 4   # the network is retrained every this many quarterly fits
-  # Inputs, all known at the valuation time (src/pe_model/layer1/corrected.py, FEATURES).
+  # Inputs, all known at the valuation time (src/friction/layer1/corrected.py, FEATURES).
   # Target: log(unsmoothed NAV, adjusted by the exit-estimated manager effect / estimate).

@@ -13,8 +13,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.evaluate import stage as S
-from pe_model.evaluate.render import not_testable, render
+from friction.evaluate import stage as S
+from friction.evaluate.render import not_testable, render
 
 
 def _thin() -> dict[str, Any]:

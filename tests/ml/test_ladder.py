@@ -5,10 +5,10 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from pe_model.layer1.multiples import design, training_table
-from pe_model.ml.ladder import MedianRule, beats, climb
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.layer1.multiples import design, training_table
+from friction.ml.ladder import MedianRule, beats, climb
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 
 def test_median_rule_falls_back_to_coarser_groups() -> None:
@@ -47,7 +47,7 @@ def test_stack_rung_only_when_errors_are_weakly_correlated(monkeypatch: pytest.M
     """Rung 8 joins the ladder only if boosting's and the network's errors correlate < 0.7."""
     import pandas as pd
 
-    from pe_model.ml import ladder
+    from friction.ml import ladder
 
     rng = np.random.default_rng(0)
     n = 400

@@ -6,13 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from pe_model import freeze as F
+from friction import freeze as F
 
 
 def test_fingerprint_covers_code_config_and_lock() -> None:
     names = set(F.fingerprint())
     assert "uv.lock" in names and "pyproject.toml" in names
-    assert any(n.startswith("src/pe_model/layer1/") for n in names)
+    assert any(n.startswith("src/friction/layer1/") for n in names)
     assert any(n.startswith("config/") for n in names)
     assert "config/frozen.yaml" not in names
 
@@ -34,7 +34,7 @@ def test_fit_refuses_real_data_without_a_freeze(
     """Unfrozen code may meet synthetic data only."""
     import json
 
-    from pe_model.cli import main
+    from friction.cli import main
 
     monkeypatch.setattr(F, "FROZEN", tmp_path / "missing.yaml")
     data = tmp_path / "real"

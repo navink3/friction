@@ -6,7 +6,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from pe_model.evaluate import plots as P
+from friction.evaluate import plots as P
 
 PNG = b"\x89PNG\r\n\x1a\n"
 

@@ -1,8 +1,8 @@
 # Frozen specification
 
-Everything the data will later fill in, fixed before any real data is loaded. Generated from the configuration the code reads (`pe-model spec-doc`); the code and configuration are fingerprinted in `config/frozen.yaml`, and `pe-model fit` refuses to run if either has changed.
+Everything the data will later fill in, fixed before any real data is loaded. Generated from the configuration the code reads (`friction spec-doc`); the code and configuration are fingerprinted in `config/frozen.yaml`, and `friction fit` refuses to run if either has changed.
 
-Frozen as **spec-frozen-v6** at 2026-12-14T16:00:59+00:00; specification hash `72e3a62a03b826ff`.
+Frozen as **spec-frozen-v7** at 2026-12-14T22:38:17+00:00; specification hash `40a82a27f292d4fb`.
 
 Library versions: numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, linearmodels 7.1, numpyro 0.22.0, jax 0.12.1, lightgbm 4.7.0, shap 0.54.1, mapie 1.6.0, tensorflow 2.21.0, keras 3.15.1, pandera 0.36.0
 

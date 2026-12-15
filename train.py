@@ -8,14 +8,14 @@ Three steps, each stopping the run if it fails:
 1. **Freeze.** The code and configuration are compared with the frozen specification
    (`config/frozen.yaml`). On real data any difference refuses the fit; on a dataset
    marked synthetic it is reported and the fit goes ahead.
-2. **Data audit.** Every automated check of the data contract (`pe-model check-data`);
+2. **Data audit.** Every automated check of the data contract (`friction check-data`);
    any error stops the run. Written to `<data>/audit/check-data.md`.
-3. **Fit and evaluation** (`pe-model fit`). Every candidate walked forward over the
+3. **Fit and evaluation** (`friction fit`). Every candidate walked forward over the
    training and validation windows, the selection rules, band calibration, Layer 2, the
    saved state, `validation-report.md`, and then `model-evaluation.md` and `.json`: every
    model in and out of sample, confusion matrices, classifiers, the hyperparameter search,
    SHAP values and the diagnostic tests. The test window (the latest two years) is not
-   looked at; `pe-model final-report --run runs/<dataset> --open-test-window` opens it
+   looked at; `friction final-report --run runs/<dataset> --open-test-window` opens it
    once, after the validation review.
 
 Every setting is in `config/`: `ml.yaml` holds the learned models' hyperparameters, their
@@ -33,10 +33,10 @@ from pathlib import Path
 
 
 def main(argv: list[str] | None = None) -> int:
-    from pe_model.freeze import verify
-    from pe_model.intake.checks import check_dataset, render
-    from pe_model.intake.dataset import is_synthetic, read_manifest
-    from pe_model.run.fit import FitRefused, fit
+    from friction.freeze import verify
+    from friction.intake.checks import check_dataset, render
+    from friction.intake.dataset import is_synthetic, read_manifest
+    from friction.run.fit import FitRefused, fit
 
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--data", required=True, help="dataset folder (tables/, manifest.json)")

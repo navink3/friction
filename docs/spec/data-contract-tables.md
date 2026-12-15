@@ -1,6 +1,6 @@
 # Data contract: tables
 
-Generated from `src/pe_model/contract/tables.py` by `pe-model contract-doc`. Do not edit by hand; `tests/contract/test_doc.py` fails if this file is out of date.
+Generated from `src/friction/contract/tables.py` by `friction contract-doc`. Do not edit by hand; `tests/contract/test_doc.py` fails if this file is out of date.
 The rules behind the tables are in `data-contract.md`.
 
 24 tables. Every table also carries `as_of`, `known_at` and `source`.

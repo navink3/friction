@@ -7,10 +7,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.contract.tables import coerce
-from pe_model.layer1 import unsmooth as U
-from pe_model.run.ablations import NoPooling, NoUnsmoothing, loss_table
-from pe_model.run.holdings import (
+from friction.contract.tables import coerce
+from friction.layer1 import unsmooth as U
+from friction.run.ablations import NoPooling, NoUnsmoothing, loss_table
+from friction.run.holdings import (
     cumulative_difference,
     exit_events,
     exit_summary,
@@ -19,8 +19,8 @@ from pe_model.run.holdings import (
     split_errors,
     truncated_sd,
 )
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 
 def ts(s: str) -> pd.Timestamp:
@@ -142,7 +142,7 @@ def test_the_multiples_walk_scores_new_rows_out_of_sample(store: PointInTimeStor
 
 @pytest.mark.slow
 def test_exits_are_scored_against_model_and_mark(store: PointInTimeStore) -> None:
-    from pe_model.run.holdings import exit_scores
+    from friction.run.holdings import exit_scores
 
     ev = exit_events(store, ts("2016-01-01"))
     ev = ev[ev["as_of"] >= ts("2014-01-01")].head(6)

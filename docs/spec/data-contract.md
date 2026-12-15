@@ -2,7 +2,7 @@
 
 Status: **decided 29 Nov 2026.**
 
-The contract is the code in `src/pe_model/contract/`. The full column list is generated
+The contract is the code in `src/friction/contract/`. The full column list is generated
 into [data-contract-tables.md](data-contract-tables.md). This page states the rules.
 
 ## 1. What every record carries
@@ -69,7 +69,7 @@ covering the largest share of NAV (cut-off in [cutoffs.md](cutoffs.md)).
 
 ## 5. The output record
 
-`ValuationRecord` in `src/pe_model/contract/output.py` carries every field of the output record.
+`ValuationRecord` in `src/friction/contract/output.py` carries every field of the output record.
 It cannot be built without:
 
 - attribution, with all six components (cash flows, public markets, holdings news, FX,

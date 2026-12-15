@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import statsmodels.api as sm
 
-from pe_model.ml.correction import BoundedCorrection
+from friction.ml.correction import BoundedCorrection
 
 pytestmark = pytest.mark.slow
 

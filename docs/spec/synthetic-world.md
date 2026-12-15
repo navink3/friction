@@ -1,12 +1,12 @@
 # The synthetic world
 
 A simulated market in which the truth is known, so that every part of the model can be checked
-against it. Code: `src/pe_model/synth/`. Planted values:
-`src/pe_model/synth/params.py`, saved with every dataset as `truth/planted.json`.
+against it. Code: `src/friction/synth/`. Planted values:
+`src/friction/synth/params.py`, saved with every dataset as `truth/planted.json`.
 
 ```
-uv run pe-model synth --profile small --seed 7    # 30 funds, 2006-2024, ~2 s
-uv run pe-model synth --profile large --seed 7    # 300 funds, 2000-2025, ~11 s
+uv run friction synth --profile small --seed 7    # 30 funds, 2006-2024, ~2 s
+uv run friction synth --profile large --seed 7    # 300 funds, 2000-2025, ~11 s
 ```
 
 Output: `data/synth/<profile>-seed<seed>/tables/` (the 24 contract tables, validated; all

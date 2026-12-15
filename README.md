@@ -16,7 +16,7 @@ any moment, this model gives two, each with a band around it:
 ## Status
 
 - **The model code is written and tested:** about 23,000 lines of Python in 119 source
-  files, and 470 tests. The parts of the original design that are left out or simplified are
+  files, and 471 tests. The parts of the original design that are left out or simplified are
   logged with the reason ([logs/decisions.md](logs/decisions.md): D-38, D-41, D-44, D-45).
 - **No real data has been loaded.** Fund data has to be licensed and has not been bought
   yet. Every result in this repository comes from a synthetic world that the code
@@ -59,7 +59,7 @@ any moment, this model gives two, each with a band around it:
   lists and alternative targets are fitted beside the frozen model and marked eligible
   only if they beat it on validation. Adopting one means a logged decision, a new freeze
   and a fresh fit.
-- **Everything is logged:** 48 design decisions
+- **Everything is logged:** 49 design decisions
   ([logs/decisions.md](logs/decisions.md)), 13 assumptions
   ([logs/assumptions.md](logs/assumptions.md)) and 35 findings
   ([logs/findings.md](logs/findings.md)), including those that went against the model.
@@ -105,7 +105,7 @@ this folder. Nothing connects to a network after the install.
 ```
 make sync                                    # Python 3.12 and the locked libraries
 make check                                   # lint, type checks and every test (about 12 minutes)
-uv run pe-model synth --profile small --seed 7             # a synthetic world of 30 funds
+uv run friction synth --profile small --seed 7             # a synthetic world of 30 funds
 uv run python train.py --data data/synth/small-seed7       # freeze check, data audit, fit (about 12 minutes)
 ```
 
@@ -128,13 +128,13 @@ which is why 30 funds prove that the code runs and nothing more.
 Other commands:
 
 ```
-uv run pe-model freeze --verify              # code and configuration match the frozen specification
-uv run pe-model templates --out templates    # blank CSV templates and the data dictionary
-uv run pe-model ingest --mapping mappings/<source>.yaml --raw <folder> --out data/<name>
-uv run pe-model check-data --data data/<name>
-uv run pe-model final-report --run runs/<name> --open-test-window   # opens the held-out window, once
-uv run pe-model value --run runs/<name> --at 2024-12-31T21:00:00+00:00
-uv run pe-model scorecard --records runs/<name>/valuations --data data/<newer>   # kept values against later truths
+uv run friction freeze --verify              # code and configuration match the frozen specification
+uv run friction templates --out templates    # blank CSV templates and the data dictionary
+uv run friction ingest --mapping mappings/<source>.yaml --raw <folder> --out data/<name>
+uv run friction check-data --data data/<name>
+uv run friction final-report --run runs/<name> --open-test-window   # opens the held-out window, once
+uv run friction value --run runs/<name> --at 2024-12-31T21:00:00+00:00
+uv run friction scorecard --records runs/<name>/valuations --data data/<newer>   # kept values against later truths
 ```
 
 ## Where things are
@@ -149,16 +149,16 @@ uv run pe-model scorecard --records runs/<name>/valuations --data data/<newer>  
 | `reports/` | Synthetic recovery reports, the rehearsal, an example of the training output |
 | `mappings/` | How a data source's files map to the contract; an example for FRED series |
 | `train.py` | One script: freeze check, data audit, fit and evaluation |
-| `src/pe_model/contract/`, `store/` | Typed input tables, output record, point-in-time store |
-| `src/pe_model/synth/` | Synthetic world with planted truth |
-| `src/pe_model/layer1/`, `waterfall/` | Fair value; fee and carry engine |
-| `src/pe_model/layer2/` | Pacing, required return, price solver |
-| `src/pe_model/calibration/`, `controls/` | Conformal bands, leakage test, circuit breakers |
-| `src/pe_model/backtest/`, `ml/` | Walk-forward harness, baselines, the model ladder |
-| `src/pe_model/intake/` | Templates, mapping-driven ingest, data audit |
-| `src/pe_model/run/` | Fit, selection rules, reports, valuation records, the scorecard of kept records |
-| `src/pe_model/evaluate/` | Metrics, statistical tests, classifiers, search, challengers, plots |
-| `src/pe_model/output/`, `engine/` | Valuation records and the replay engine |
+| `src/friction/contract/`, `store/` | Typed input tables, output record, point-in-time store |
+| `src/friction/synth/` | Synthetic world with planted truth |
+| `src/friction/layer1/`, `waterfall/` | Fair value; fee and carry engine |
+| `src/friction/layer2/` | Pacing, required return, price solver |
+| `src/friction/calibration/`, `controls/` | Conformal bands, leakage test, circuit breakers |
+| `src/friction/backtest/`, `ml/` | Walk-forward harness, baselines, the model ladder |
+| `src/friction/intake/` | Templates, mapping-driven ingest, data audit |
+| `src/friction/run/` | Fit, selection rules, reports, valuation records, the scorecard of kept records |
+| `src/friction/evaluate/` | Metrics, statistical tests, classifiers, search, challengers, plots |
+| `src/friction/output/`, `engine/` | Valuation records and the replay engine |
 
 ## What needs real data
 

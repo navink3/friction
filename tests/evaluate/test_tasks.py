@@ -9,9 +9,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.evaluate import tasks as K
-from pe_model.store import assert_no_lookahead
-from pe_model.synth.generate import generate_profile
+from friction.evaluate import tasks as K
+from friction.store import assert_no_lookahead
+from friction.synth.generate import generate_profile
 
 
 def _t(day: str) -> pd.Timestamp:

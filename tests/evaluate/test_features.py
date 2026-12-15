@@ -11,10 +11,10 @@ import pandas as pd
 import pytest
 from sklearn.linear_model import LinearRegression
 
-from pe_model.evaluate import features as F
-from pe_model.layer1.multiples import training_table
-from pe_model.store import PointInTimeStore, assert_no_lookahead
-from pe_model.synth.generate import generate_profile
+from friction.evaluate import features as F
+from friction.layer1.multiples import training_table
+from friction.store import PointInTimeStore, assert_no_lookahead
+from friction.synth.generate import generate_profile
 
 AT = pd.Timestamp("2018-01-15", tz="UTC")
 

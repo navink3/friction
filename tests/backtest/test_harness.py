@@ -11,10 +11,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest import B0, B2, POINT, evaluate, nav_events, record_trial, walk_forward
-from pe_model.backtest.splits import grouped_folds, segments
-from pe_model.store import PointInTimeStore, Snapshot
-from pe_model.synth.generate import SynthData, generate_profile
+from friction.backtest import B0, B2, POINT, evaluate, nav_events, record_trial, walk_forward
+from friction.backtest.splits import grouped_folds, segments
+from friction.store import PointInTimeStore, Snapshot
+from friction.synth.generate import SynthData, generate_profile
 
 
 @pytest.fixture(scope="module")

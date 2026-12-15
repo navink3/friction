@@ -6,8 +6,8 @@ import pandas as pd
 import pandera.pandas as pa
 import pytest
 
-from pe_model.contract import TABLES, coerce, empty, validate
-from pe_model.contract.enums import Strategy
+from friction.contract import TABLES, coerce, empty, validate
+from friction.contract.enums import Strategy
 
 T0 = pd.Timestamp("2026-03-31 23:59", tz="UTC")
 T1 = pd.Timestamp("2026-05-20 09:30", tz="UTC")

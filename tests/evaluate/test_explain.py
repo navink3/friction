@@ -9,9 +9,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.evaluate import explain as E
-from pe_model.evaluate.datasets import LadderData, Windows
-from pe_model.ml.ladder import build, settings
+from friction.evaluate import explain as E
+from friction.evaluate.datasets import LadderData, Windows
+from friction.ml.ladder import build, settings
 
 FEATURES = ["a", "b", "c"]
 MONO = [1, -1, 0]
@@ -73,7 +73,7 @@ def _ladder(n: int = 600) -> LadderData:
 
 
 def test_explain_ladder_explains_the_chosen_rung(monkeypatch: pytest.MonkeyPatch) -> None:
-    import pe_model.evaluate.explain as module
+    import friction.evaluate.explain as module
 
     real = module.climb
 
@@ -97,7 +97,7 @@ def test_explain_ladder_explains_the_chosen_rung(monkeypatch: pytest.MonkeyPatch
 
 
 def test_explain_ladder_says_when_the_choice_is_linear(monkeypatch: pytest.MonkeyPatch) -> None:
-    import pe_model.evaluate.explain as module
+    import friction.evaluate.explain as module
 
     class Chosen:
         chosen = "ols"

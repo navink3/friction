@@ -2,7 +2,7 @@
 
 Dataset `large-full` (content hash `8f666c7d7213`, synthetic). Specification `16e544e44915` (**not frozen**: allowed only because the data is synthetic).
 
-The test window is locked: nothing below used data known after 2024-04-01, and no estimate in the test window was made. `pe-model final-report` opens it once.
+The test window is locked: nothing below used data known after 2024-04-01, and no estimate in the test window was made. `friction final-report` opens it once.
 
 | Window | Dates |
 |---|---|

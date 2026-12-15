@@ -15,12 +15,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from pe_model.backtest.metrics import leakage_test, realised_leakage
-from pe_model.calibration.conformal import coverage
-from pe_model.intake.dataset import read_tables
-from pe_model.run.components import model_frame
-from pe_model.run.scoring import market_vol, score
-from pe_model.store import PointInTimeStore
+from friction.backtest.metrics import leakage_test, realised_leakage
+from friction.calibration.conformal import coverage
+from friction.intake.dataset import read_tables
+from friction.run.components import model_frame
+from friction.run.scoring import market_vol, score
+from friction.store import PointInTimeStore
 
 
 def main() -> None:

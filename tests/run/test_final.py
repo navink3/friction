@@ -9,11 +9,11 @@ from typing import Any
 import pandas as pd
 import pytest
 
-from pe_model.freeze import digest, fingerprint
-from pe_model.intake.dataset import data_hash, read_tables
-from pe_model.run import final as F
-from pe_model.run.results import CHECKLIST, render
-from pe_model.synth.generate import generate_profile, write
+from friction.freeze import digest, fingerprint
+from friction.intake.dataset import data_hash, read_tables
+from friction.run import final as F
+from friction.run.results import CHECKLIST, render
+from friction.synth.generate import generate_profile, write
 
 TRUTHS = ["reported_nav", "unsmoothed_nav", "unsmoothed_nav_manager"]
 
@@ -155,7 +155,7 @@ def test_continue_walk_fits_once_a_quarter_from_the_current_state() -> None:
         def value(self, snap: Any, fund_ids: list[str]) -> pd.DataFrame:
             return pd.DataFrame({"point": 1.0}, index=pd.Index(fund_ids, name="fund_id"))
 
-    from pe_model.store import PointInTimeStore
+    from friction.store import PointInTimeStore
 
     days = pd.to_datetime(["2023-04-10", "2023-05-10", "2023-07-10"], utc=True)
     ev = pd.DataFrame({"fund_id": "F1", "as_of": days, "truth": 1.0})

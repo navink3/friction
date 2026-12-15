@@ -13,10 +13,10 @@ You decide at three points, marked **Decision**.
 
 ```
 make sync
-pe-model freeze --verify
+friction freeze --verify
 ```
 
-The second command must print `matches the frozen specification`. `pe-model fit` refuses
+The second command must print `matches the frozen specification`. `friction fit` refuses
 real data otherwise.
 
 ## 1. Get the data
@@ -29,7 +29,7 @@ does the source record **when** each NAV became known?).
 ## 2. Map each source
 
 ```
-pe-model templates --out templates
+friction templates --out templates
 ```
 
 writes one blank CSV per contract table, the data dictionary (`data-dictionary.md`, with
@@ -38,7 +38,7 @@ reads the templates as filled in.
 
 For a source that delivers its own files, write `mappings/<source>.yaml` instead: column
 names, units, currency, dates and time zones, identifier maps, and the rule that sets each
-row's knowledge date. The format, with an example, is in `src/pe_model/intake/mapping.py`.
+row's knowledge date. The format, with an example, is in `src/friction/intake/mapping.py`.
 Mapping files sit outside the frozen fingerprint, so adding a source never changes the
 specification.
 
@@ -50,7 +50,7 @@ publisher and map it. `mappings/examples/fred.yaml` is a worked example for FRED
 ## 3. Ingest
 
 ```
-pe-model ingest --mapping mappings/<source>.yaml --raw <raw folder> --out data/<dataset>
+friction ingest --mapping mappings/<source>.yaml --raw <raw folder> --out data/<dataset>
 ```
 
 Repeat `--mapping` for several sources. The intake never guesses: an unknown label, an
@@ -61,7 +61,7 @@ constant) is listed with the rows it touched in `data/<dataset>/intake-log.md`. 
 ## 4. The data audit
 
 ```
-pe-model check-data --data data/<dataset>
+friction check-data --data data/<dataset>
 ```
 
 writes `data/<dataset>/audit/check-data.md`. Errors stop the fit; fix them in the source or
@@ -99,10 +99,10 @@ python train.py --data data/<dataset>
 ```
 
 checks the freeze, runs the data audit and then the fit, stopping at the first failure. It
-is the same as `pe-model check-data` followed by:
+is the same as `friction check-data` followed by:
 
 ```
-pe-model fit --data data/<dataset> --out runs/<dataset>
+friction fit --data data/<dataset> --out runs/<dataset>
 ```
 
 Stages: data check, walk-forward of every candidate model over the training and validation
@@ -155,7 +155,7 @@ logged decision, a re-freeze and a new fit.
 ## 6. The final report
 
 ```
-pe-model final-report --run runs/<dataset> --open-test-window
+friction final-report --run runs/<dataset> --open-test-window
 ```
 
 Opens the test window, once. The opening is recorded before anything is computed; later
@@ -173,7 +173,7 @@ refitted on what was known before it.
 ## 7. Value stakes
 
 ```
-pe-model value --run runs/<dataset> --at 2024-12-31T21:00:00+00:00
+friction value --run runs/<dataset> --at 2024-12-31T21:00:00+00:00
 ```
 
 writes one record per stake (`.jsonl`, every field of the output record) and a one-line
@@ -187,7 +187,7 @@ Keep every file under `runs/<dataset>/valuations/`. Once newer data holds NAVs o
 dated after those records:
 
 ```
-pe-model scorecard --records runs/<dataset>/valuations --data data/<newer dataset>
+friction scorecard --records runs/<dataset>/valuations --data data/<newer dataset>
 ```
 
 writes `runs/<dataset>/scorecard/scorecard.md`: the acceptance thresholds on the last 8
@@ -205,6 +205,6 @@ sent anywhere: the answers are a file someone supplies.
 ## Rules
 
 - Real data and runs never enter the repository: `data/` and `runs/` are ignored.
-- Never edit `src/` or `config/` between the freeze and the final report. `pe-model fit`
+- Never edit `src/` or `config/` between the freeze and the final report. `friction fit`
   refuses real data on changed code.
 - Every assumption, imputation and design decision goes in the logs, with its reason.

@@ -13,11 +13,11 @@ import pytest
 from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
 
-from pe_model.backtest.interface import POINT
-from pe_model.evaluate import insample as I
-from pe_model.evaluate.datasets import LadderData, Windows, windows
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.backtest.interface import POINT
+from friction.evaluate import insample as I
+from friction.evaluate.datasets import LadderData, Windows, windows
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "layer2"))
 
@@ -139,7 +139,7 @@ def test_factor_in_out_on_synthetic_data(small: Any) -> None:
 def test_layer2_in_out_on_synthetic_trades(small: Any) -> None:
     from truth_valuer import TruthValuer
 
-    from pe_model.layer2.labels import trade_labels
+    from friction.layer2.labels import trade_labels
 
     store = PointInTimeStore(small.tables)
     labels = trade_labels(store, TruthValuer(small.truth["fund_daily"]), require_nav=False)

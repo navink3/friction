@@ -6,8 +6,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from pe_model.layer1 import filter as KF
-from pe_model.layer1.particle import gaussian_check, needs_particles, particle_index
+from friction.layer1 import filter as KF
+from friction.layer1.particle import gaussian_check, needs_particles, particle_index
 
 QS = [0.1, 0.25, 0.5, 0.75, 0.9]
 

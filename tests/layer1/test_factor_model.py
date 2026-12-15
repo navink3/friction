@@ -8,10 +8,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.layer1.factor_model import fit_dimson, fit_hierarchical, fit_panel
-from pe_model.layer1.nowcast import FactorNowcast
-from pe_model.store import assert_no_lookahead
-from pe_model.synth.generate import generate_profile
+from friction.layer1.factor_model import fit_dimson, fit_hierarchical, fit_panel
+from friction.layer1.nowcast import FactorNowcast
+from friction.store import assert_no_lookahead
+from friction.synth.generate import generate_profile
 
 COLS = ["market_l0", "market_l1", "market_l2"]
 

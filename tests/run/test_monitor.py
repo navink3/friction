@@ -10,21 +10,21 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest.interface import POINT
-from pe_model.cli import main
-from pe_model.contract.tables import coerce
-from pe_model.layer1.stake import VALUE_COLUMNS, stake_values
-from pe_model.layer2.labels import cash_price
-from pe_model.run import monitor as M
-from pe_model.run.truths import (
+from friction.backtest.interface import POINT
+from friction.cli import main
+from friction.contract.tables import coerce
+from friction.layer1.stake import VALUE_COLUMNS, stake_values
+from friction.layer2.labels import cash_price
+from friction.run import monitor as M
+from friction.run.truths import (
     END_OF_TIME,
     add_unsmoothed,
     nav_truth_events,
     selection_truth,
     with_truth,
 )
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 pytestmark = pytest.mark.slow
 
@@ -68,7 +68,7 @@ def _factors(store: PointInTimeStore, at: pd.Timestamp) -> pd.DataFrame:
 def _records(
     store: PointInTimeStore,
     fund_values: pd.DataFrame,
-    version: str = "pe-model 0.1, run a",
+    version: str = "friction 0.1, run a",
     band: float = SD,
 ) -> pd.DataFrame:
     """Stake records for fund values (`fund_id`, `as_of`, `point`), as `load_records` gives
@@ -321,15 +321,15 @@ def test_a_disagreement_that_marks_our_larger_errors_is_a_warning(
 def test_an_earlier_version_is_another_valuer_and_the_latest_is_scored(
     store: PointInTimeStore, truths: pd.DataFrame, good: pd.DataFrame, tables: Tables
 ) -> None:
-    old = _records(store, _noisy(truths, 0.10, 9), version="pe-model 0.1, run old")
+    old = _records(store, _noisy(truths, 0.10, 9), version="friction 0.1, run old")
     old = old[old["valued_at"] < old["valued_at"].max()]
     kept = pd.concat([old, good], ignore_index=True)
     result, _ = M.build(kept, tables)
-    assert result["subject"] == "pe-model 0.1, run a"
-    assert set(result["others"]) == {"pe-model 0.1, run old"}
-    assert "requests" not in result["others"]["pe-model 0.1, run old"]  # kept records, no K4
-    again, _ = M.build(kept, tables, version="pe-model 0.1, run old")
-    assert again["subject"] == "pe-model 0.1, run old"
+    assert result["subject"] == "friction 0.1, run a"
+    assert set(result["others"]) == {"friction 0.1, run old"}
+    assert "requests" not in result["others"]["friction 0.1, run old"]  # kept records, no K4
+    again, _ = M.build(kept, tables, version="friction 0.1, run old")
+    assert again["subject"] == "friction 0.1, run old"
     with pytest.raises(M.ScorecardRefused, match="no record of model version"):
         M.build(kept, tables, version="never ran")
 
@@ -434,7 +434,7 @@ def test_the_command_reads_kept_records_and_writes_the_scorecard(
     for at, g in good.groupby("valued_at"):  # one file per valuation run, as `value` writes
         _dump(g, records / f"{pd.Timestamp(cast(Any, at)):%Y%m%dT%H%M%S}.jsonl")
     kept = M.load_records(records)
-    assert len(kept) == len(good) and set(kept["valuer"]) == {"pe-model 0.1, run a"}
+    assert len(kept) == len(good) and set(kept["valuer"]) == {"friction 0.1, run a"}
     answers = good[["stake_id", "fv_point", "fv_p10", "fv_p90"]].assign(
         valued_at=good["valued_at"].map(lambda t: t.isoformat()), model_version="x-1"
     )

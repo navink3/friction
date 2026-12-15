@@ -11,13 +11,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.contract.tables import TABLES
-from pe_model.synth.config import load_config
-from pe_model.synth.generate import SynthData, generate_profile, read_tables, write
-from pe_model.synth.valuation import project_and_price
-from pe_model.synth.waterfall import WholeFundState, deal_by_deal_carry
+from friction.contract.tables import TABLES
+from friction.synth.config import load_config
+from friction.synth.generate import SynthData, generate_profile, read_tables, write
+from friction.synth.valuation import project_and_price
+from friction.synth.waterfall import WholeFundState, deal_by_deal_carry
 
-SRC = Path(__file__).resolve().parents[2] / "src" / "pe_model"
+SRC = Path(__file__).resolve().parents[2] / "src" / "friction"
 STRATEGIES = {"buyout", "growth", "venture", "private_credit", "real_estate", "infrastructure"}
 
 
@@ -213,8 +213,8 @@ def test_generator_deal_by_deal_carry() -> None:
 
 def test_model_code_never_imports_the_generator() -> None:
     """Truth stays out of the model: only synth/, the CLI and the proof harness may import
-    pe_model.synth."""
-    pattern = re.compile(r"^\s*(from|import)\s+pe_model\.synth", re.MULTILINE)
+    friction.synth."""
+    pattern = re.compile(r"^\s*(from|import)\s+friction\.synth", re.MULTILINE)
     offenders = [
         str(p.relative_to(SRC))
         for p in SRC.rglob("*.py")

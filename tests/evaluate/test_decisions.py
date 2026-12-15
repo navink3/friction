@@ -8,9 +8,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.evaluate import decisions as D
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.evaluate import decisions as D
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 
 def test_direction_labels() -> None:
@@ -91,7 +91,7 @@ def test_flags_matrix_by_hand(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_regime_by_hand(monkeypatch: pytest.MonkeyPatch) -> None:
     probs = {"2008-09-30": 0.9, "2009-03-31": 0.3, "2015-03-31": 0.1, "2016-03-31": 0.7}
-    import pe_model.layer2.regime as R
+    import friction.layer2.regime as R
 
     monkeypatch.setattr(R, "stress_probability", lambda snap: probs[str(snap.date())])
 

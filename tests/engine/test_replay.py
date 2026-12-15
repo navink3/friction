@@ -6,12 +6,12 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from pe_model.backtest import B2
-from pe_model.contract.enums import Status
-from pe_model.engine.replay import Engine
-from pe_model.layer2.labels import trade_labels
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.backtest import B2
+from friction.contract.enums import Status
+from friction.engine.replay import Engine
+from friction.layer2.labels import trade_labels
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 pytestmark = pytest.mark.slow
 

@@ -10,11 +10,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.evaluate import sensitivity as S
-from pe_model.layer2.pacing import Pacing
-from pe_model.layer2.solver import price
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.evaluate import sensitivity as S
+from friction.layer2.pacing import Pacing
+from friction.layer2.solver import price
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 PACE = Pacing(rc=0.3, rc_post=0.1, growth=0.12, life=10.0, bow=2.0, market=0.0, ip_years=5.0)
 RETURNS = [0.06, 0.12, 0.18, 0.24]

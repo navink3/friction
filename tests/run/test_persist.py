@@ -9,9 +9,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.layer1.holdings.independent import _fit_rung
-from pe_model.ml.boosting import MonotoneQuantileBoost
-from pe_model.run import persist
+from friction.layer1.holdings.independent import _fit_rung
+from friction.ml.boosting import MonotoneQuantileBoost
+from friction.run import persist
 
 
 def test_the_boosting_rung_round_trips() -> None:
@@ -45,9 +45,9 @@ def test_an_unknown_local_function_fails_at_once_by_name(tmp_path: Path) -> None
 
 @pytest.mark.slow
 def test_a_fitted_component_set_round_trips(tmp_path: Path) -> None:
-    from pe_model.run.components import ComponentSet
-    from pe_model.store import PointInTimeStore
-    from pe_model.synth.generate import generate_profile
+    from friction.run.components import ComponentSet
+    from friction.store import PointInTimeStore
+    from friction.synth.generate import generate_profile
 
     store = PointInTimeStore(generate_profile("small", 7).tables)
     at = pd.Timestamp("2018-06-29 21:00", tz="UTC")

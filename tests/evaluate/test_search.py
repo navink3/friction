@@ -12,12 +12,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest.splits import grouped_folds
-from pe_model.evaluate import search as S
-from pe_model.evaluate.datasets import LadderData, Windows, ladder_datasets, windows
-from pe_model.ml.ladder import rungs
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.backtest.splits import grouped_folds
+from friction.evaluate import search as S
+from friction.evaluate.datasets import LadderData, Windows, ladder_datasets, windows
+from friction.ml.ladder import rungs
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 
 def _data(n: int = 300, seed: int = 0, slope: float = 3.0) -> LadderData:
@@ -129,7 +129,7 @@ def test_frozen_settings_build_the_ladders_own_models() -> None:
 
 
 def test_frozen_network_settings_match_the_ladder() -> None:
-    from pe_model.ml.network import FeedForwardEnsemble
+    from friction.ml.network import FeedForwardEnsemble
 
     assert vars(S.build("network", S.frozen("network"), [0])) == vars(FeedForwardEnsemble())
 
@@ -185,8 +185,8 @@ def test_search_runs_on_synthetic_ladder_tables(monkeypatch: pytest.MonkeyPatch)
 
 def test_the_search_offers_the_network_a_huber_loss() -> None:
     """D-40: MAE as frozen, or Huber; nothing else about the network changes."""
-    from pe_model.evaluate.nets import HuberEnsemble
-    from pe_model.ml.network import FeedForwardEnsemble
+    from friction.evaluate.nets import HuberEnsemble
+    from friction.ml.network import FeedForwardEnsemble
 
     space = S._cfg()["search"]["space"]["network"]
     assert space["loss"] == ["mae", "huber"]  # the frozen loss is the simpler setting
@@ -204,7 +204,7 @@ def test_the_search_offers_the_network_a_huber_loss() -> None:
 
 @pytest.mark.slow
 def test_the_huber_network_trains_on_huber_loss() -> None:
-    from pe_model.evaluate.nets import HuberEnsemble
+    from friction.evaluate.nets import HuberEnsemble
 
     rng = np.random.default_rng(5)
     x = rng.normal(size=(200, 3))

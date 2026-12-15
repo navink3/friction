@@ -6,15 +6,15 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest.interface import POINT
-from pe_model.backtest.metrics import (
+from friction.backtest.interface import POINT
+from friction.backtest.metrics import (
     leakage_by_horizon,
     leakage_features,
     leakage_test,
     with_errors,
 )
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 
 @pytest.fixture(scope="module")

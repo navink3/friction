@@ -46,9 +46,9 @@ looks significant by luck.
 ## 2. How to run it
 
 ```
-uv run pe-model freeze --verify                      # code and settings match the frozen specification
-uv run pe-model ingest --mapping mappings/<source>.yaml --raw <raw folder> --out data/<dataset>
-uv run pe-model check-data --data data/<dataset>     # the data audit
+uv run friction freeze --verify                      # code and settings match the frozen specification
+uv run friction ingest --mapping mappings/<source>.yaml --raw <raw folder> --out data/<dataset>
+uv run friction check-data --data data/<dataset>     # the data audit
 uv run python train.py --data data/<dataset>         # fits everything in this guide
 ```
 
@@ -62,12 +62,12 @@ uv run python train.py --data data/<dataset>         # fits everything in this g
 After those two reports are reviewed, and only then:
 
 ```
-uv run pe-model final-report --run runs/<dataset> --open-test-window
+uv run friction final-report --run runs/<dataset> --open-test-window
 ```
 
 opens the test window once and writes `results-report.md` and `model-evaluation-test.md`.
 
-Once the model is in use, `pe-model value` writes the records and `pe-model scorecard`
+Once the model is in use, `friction value` writes the records and `friction scorecard`
 scores the kept ones against the NAVs and trades that arrive later
 ([evaluation-rubric.md](evaluation-rubric.md), Use 2).
 
@@ -301,9 +301,9 @@ taken after the validation reports and **before** the test window is opened.
 
    ```
    cp config/frozen.yaml docs/spec/frozen-v<N-1>.yaml
-   uv run pe-model freeze --label spec-frozen-v<N>
-   uv run pe-model spec-doc
-   uv run pe-model model-docs
+   uv run friction freeze --label spec-frozen-v<N>
+   uv run friction spec-doc
+   uv run friction model-docs
    make check
    ```
 

@@ -6,11 +6,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model import config
-from pe_model.layer1 import unsmooth as U
-from pe_model.layer1.returns import reported_returns
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction import config
+from friction.layer1 import unsmooth as U
+from friction.layer1.returns import reported_returns
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 
 def _smoothed_panel(

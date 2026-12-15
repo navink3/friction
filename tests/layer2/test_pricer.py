@@ -6,9 +6,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.layer2.pacing import Pacing
-from pe_model.layer2.pricer import quote
-from pe_model.layer2.required_return import Fallback
+from friction.layer2.pacing import Pacing
+from friction.layer2.pricer import quote
+from friction.layer2.required_return import Fallback
 
 PACE = Pacing(rc=0.3, rc_post=0.05, growth=0.10, life=10.0, bow=2.0, market=0.0, ip_years=5.0)
 

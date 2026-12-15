@@ -7,10 +7,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest.interface import POINT
-from pe_model.layer1.model import _compounded, flow_peer_value, peer_value
-from pe_model.store import PointInTimeStore, Snapshot
-from pe_model.synth.generate import generate_profile
+from friction.backtest.interface import POINT
+from friction.layer1.model import _compounded, flow_peer_value, peer_value
+from friction.store import PointInTimeStore, Snapshot
+from friction.synth.generate import generate_profile
 
 SIGN = {"capital_call": 1.0, "distribution": -1.0}
 

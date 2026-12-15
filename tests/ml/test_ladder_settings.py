@@ -13,8 +13,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.ml.ladder import climb, rungs
-from pe_model.ml.network import FeedForwardEnsemble
+from friction.ml.ladder import climb, rungs
+from friction.ml.network import FeedForwardEnsemble
 
 FIXTURE = Path(__file__).parent / "fixtures" / "ladder-v2.npz"
 NUMERIC = ["growth", "margin", "log_revenue", "y10", "private"]
@@ -82,7 +82,7 @@ def test_network_rung_keeps_the_v2_settings() -> None:
 
 def test_the_ladder_reads_its_settings_from_config(monkeypatch: pytest.MonkeyPatch) -> None:
     """A changed value in config/ml.yaml reaches the model the ladder builds."""
-    from pe_model.ml import ladder
+    from friction.ml import ladder
 
     real = ladder.settings()
     changed = {

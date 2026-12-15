@@ -40,7 +40,7 @@ pricer:
   draws: 4000
   seed: 20261129
 
-# Selection rule for the required return (src/pe_model/layer2/model.py): candidates are
+# Selection rule for the required return (src/friction/layer2/model.py): candidates are
 # fitted on the earlier trades known at fit time and scored on the latest share of them.
 selection:
   validation_share: 0.3

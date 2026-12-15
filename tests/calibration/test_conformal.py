@@ -6,8 +6,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from pe_model import config
-from pe_model.calibration.conformal import conformalize, coverage
+from friction import config
+from friction.calibration.conformal import conformalize, coverage
 
 
 def _stream(

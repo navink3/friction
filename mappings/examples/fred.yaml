@@ -1,7 +1,7 @@
 # Example mapping: public macro series from FRED (https://fred.stlouisfed.org), one CSV per
 # series as downloaded from the series' own page (D-11).
 #
-#   pe-model ingest --mapping mappings/examples/fred.yaml --raw <folder of CSVs> --out data/<dataset>
+#   friction ingest --mapping mappings/examples/fred.yaml --raw <folder of CSVs> --out data/<dataset>
 #
 # Nothing here downloads anything: fetch the files yourself and put them in the raw folder.
 # Before use, check each file's header against `columns` below. This mapping expects the

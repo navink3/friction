@@ -6,11 +6,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest.interface import POINT
-from pe_model.layer1.holdings.common import conv
-from pe_model.layer1.stake import stake_values
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.backtest.interface import POINT
+from friction.layer1.holdings.common import conv
+from friction.layer1.stake import stake_values
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 
 def test_stake_values_follow_share_and_live_fx() -> None:

@@ -7,7 +7,7 @@ import math
 import numpy as np
 import pytest
 
-from pe_model.evaluate import metrics as M
+from friction.evaluate import metrics as M
 
 
 def test_regression_by_hand() -> None:

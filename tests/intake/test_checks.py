@@ -9,9 +9,9 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from pe_model.contract.tables import coerce
-from pe_model.intake.checks import CheckResult, check_tables, render, required_series
-from pe_model.synth.generate import generate_profile
+from friction.contract.tables import coerce
+from friction.intake.checks import CheckResult, check_tables, render, required_series
+from friction.synth.generate import generate_profile
 
 NOW = pd.Timestamp("2026-12-02", tz="UTC")
 Tables = dict[str, pd.DataFrame]
@@ -173,7 +173,7 @@ def test_the_report_names_every_section(clean: CheckResult) -> None:
 
 def test_required_series_cover_every_instrument_the_code_reads() -> None:
     """A series read anywhere in model code must be in the list the data check asks for."""
-    src = Path(__file__).resolve().parents[2] / "src" / "pe_model"
+    src = Path(__file__).resolve().parents[2] / "src" / "friction"
     found = set()
     for path in src.rglob("*.py"):
         if "synth" in path.parts or "intake" in path.parts:

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from pe_model.intake.dataset import is_synthetic, table_hash
+from friction.intake.dataset import is_synthetic, table_hash
 
 
 def test_hash_ignores_row_order_and_parquet(tmp_path: Path) -> None:
@@ -24,7 +24,7 @@ def test_hash_ignores_row_order_and_parquet(tmp_path: Path) -> None:
 
 
 def test_what_counts_as_synthetic() -> None:
-    assert is_synthetic({"profile": "small", "seed": 7})  # written by `pe-model synth`
+    assert is_synthetic({"profile": "small", "seed": 7})  # written by `friction synth`
     assert is_synthetic({"kind": "synthetic"})
     assert not is_synthetic({"kind": "real"})
     assert not is_synthetic({})

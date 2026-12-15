@@ -9,10 +9,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest.baselines import rollforward
-from pe_model.layer1.corrected import FEATURES, CorrectedLayer1, level_gaps
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.backtest.baselines import rollforward
+from friction.layer1.corrected import FEATURES, CorrectedLayer1, level_gaps
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 pytestmark = pytest.mark.slow
 

@@ -16,7 +16,7 @@ Related documents:
   unlocks, with the frozen cut-offs, and the questions to settle with every source.
 - [../spec/data-contract-tables.md](../spec/data-contract-tables.md): every column of
   every table.
-- `uv run pe-model templates --out templates`: blank CSV templates and a data dictionary
+- `uv run friction templates --out templates`: blank CSV templates and a data dictionary
   with the meaning, type, unit and an example of every field.
 
 ## 1. Five properties that matter more than volume
@@ -293,11 +293,11 @@ survivors never will.
 2. **One mapping file per source** in `mappings/`: which file feeds which table, column
    names, units, currency, date formats and time zone, identifier maps, and the rule that
    sets each row's `known_at`. The format and an annotated example are in
-   `src/pe_model/intake/mapping.py`.
+   `src/friction/intake/mapping.py`.
 3. **Ingest.**
 
    ```
-   uv run pe-model ingest --mapping mappings/<source>.yaml --raw <raw folder> --out data/<dataset>
+   uv run friction ingest --mapping mappings/<source>.yaml --raw <raw folder> --out data/<dataset>
    ```
 
    The intake never guesses. An unknown label, an unmapped identifier or a non-number
@@ -306,7 +306,7 @@ survivors never will.
 4. **Audit.**
 
    ```
-   uv run pe-model check-data --data data/<dataset>
+   uv run friction check-data --data data/<dataset>
    ```
 
    writes `data/<dataset>/audit/check-data.md`: coverage, the tier each fund can reach,

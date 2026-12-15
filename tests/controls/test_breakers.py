@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from pe_model.contract.enums import Status
-from pe_model.controls.breakers import one_way_flow, status
+from friction.contract.enums import Status
+from friction.controls.breakers import one_way_flow, status
 
 CALM = dict(
     staleness_days=100,

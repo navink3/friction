@@ -64,7 +64,7 @@ Every item must pass. If one fails, the scores below mean nothing: fix it and fi
 
 | | Criterion | Where | Pass when |
 |---|---|---|---|
-| A1 | The code is the frozen code | `pe-model freeze --verify`; the first lines of both reports | The command prints `matches the frozen specification`, and both reports name the same specification hash and frozen label |
+| A1 | The code is the frozen code | `friction freeze --verify`; the first lines of both reports | The command prints `matches the frozen specification`, and both reports name the same specification hash and frozen label |
 | A2 | The tests pass on that code | `make check` | All pass, including the tests that fail if any feature reads a record from the future |
 | A3 | The data audit is clean and was reviewed | `data/<dataset>/audit/check-data.md` | No errors. Every warning is resolved, or accepted in writing with the reason |
 | A4 | Knowledge dates are real | the audit; `data/<dataset>/intake-log.md` | No `no_reporting_lag` warning. Every knowledge date set by a lag rule is listed in the intake log and in `logs/assumptions.md` |
@@ -156,7 +156,7 @@ target. For *n* trades the allowed range is the target plus or minus 2 × √(p(
 | E1 | The 80% price band is honest | Coverage inside the range above | Outside by less than one more standard error | Further outside |
 | E2 | Bid and ask are honest | Half of trades fall between bid and ask, inside the range above | Outside by less than one more standard error | Further outside |
 | E3 | A learned model earns its place | The "selected" row's errors are at or below the "fallback only" row's | Above by less than 2% | Above by 2% or more |
-| E4 | Fallback prices are marked | In the valuation records (`pe-model value`), every price from the fallback has status `wide_band` or `halt` | | Any is `tradeable` |
+| E4 | Fallback prices are marked | In the valuation records (`friction value`), every price from the fallback has status `wide_band` or `halt` | | Any is `tradeable` |
 | E5 | Sensitivities make sense | In section 8 of the model evaluation, price falls as the required return rises, for every strategy | | It rises anywhere |
 
 ## Part F. Classifiers
@@ -186,7 +186,7 @@ Review. Sections 3 and 7 of the model evaluation.
 ## Part H. Records and controls
 
 Frozen behaviour; the check is that it held on real data. Write records with
-`pe-model value --run runs/<dataset> --at <moment>`.
+`friction value --run runs/<dataset> --at <moment>`.
 
 | | Criterion | Pass when |
 |---|---|---|
@@ -252,7 +252,7 @@ later date and is not scored against that NAV. The matched pairs are the prospec
 record. Nothing is ever removed from it: not a bad quarter, not a fund that failed.
 
 ```
-uv run pe-model scorecard --records runs/<run>/valuations --data data/<newer dataset>
+uv run friction scorecard --records runs/<run>/valuations --data data/<newer dataset>
 ```
 
 writes `scorecard.md`, `scorecard.json` and the matched pairs themselves
@@ -317,12 +317,12 @@ because a quarter looked wrong is tuning on the test set by another name.
 
 | Step | Today |
 |---|---|
-| Ingest and audit each delivery | `pe-model ingest`, `pe-model check-data` |
-| Value stakes on newer data with the fitted model | `pe-model value --run <run> --data <newer dataset> --at <moment>` |
+| Ingest and audit each delivery | `friction ingest`, `friction check-data` |
+| Value stakes on newer data with the fitted model | `friction value --run <run> --data <newer dataset> --at <moment>` |
 | Statuses for stale data and large market moves; a band whose width follows market volatility | In the model |
 | New truths entering the band's calibration | Only at a refit |
 | Refit and full reports on the longer history | `python train.py` |
-| Matching kept records to NAVs and trades that arrive later; the thresholds T1 to T5 on the last 8 quarters and since the first record, by strategy, tier and period; four triggers (predictable error, bands, bias, accuracy) | `pe-model scorecard` (D-46). The baselines are valued at the same moments from what was known then |
+| Matching kept records to NAVs and trades that arrive later; the thresholds T1 to T5 on the last 8 quarters and since the first record, by strategy, tier and period; four triggers (predictable error, bands, bias, accuracy) | `friction scorecard` (D-46). The baselines are valued at the same moments from what was known then |
 | Exits against kept records (C2) | Not built: a record holds no holding-level value. Exits are scored at a refit, in the final report |
 | The triggers for a stress period, a broken feed and funds on new ground | Read by a person from the data audit and the records |
 | A schedule | Not built. The commands are run by hand |
@@ -347,7 +347,7 @@ same output**:
   cannot be used where a band is needed.
 
 Anything that meets the harness's interface (`FundValuer` in
-`src/pe_model/backtest/interface.py`: a `fit` and a `value` that see one snapshot) is
+`src/friction/backtest/interface.py`: a `fit` and a `value` that see one snapshot) is
 scored by the same harness, on the same events, against the same truths and the same
 baselines. Its scores for T1 to T5, C1 to C4, C6 and E1 to E2 then mean exactly what ours
 mean. Parts D, F and G describe the inside of our model and do not apply.
@@ -396,7 +396,7 @@ The interface and the harness exist and are used by every model in the repositor
 the scorecard scores an outside valuer's answers from a file:
 
 ```
-uv run pe-model scorecard --records runs/<run>/valuations --data data/<newer dataset> \
+uv run friction scorecard --records runs/<run>/valuations --data data/<newer dataset> \
     --other <name>=<answers.csv> --cutoff <name>=<end of its training data, with time zone>
 ```
 

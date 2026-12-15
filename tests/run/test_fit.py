@@ -10,12 +10,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.contract.tables import coerce
-from pe_model.intake.dataset import read_tables
-from pe_model.run.fit import FitRefused, _lock, fit
-from pe_model.run.truths import add_unsmoothed, nav_truth_events, with_truth
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile, write
+from friction.contract.tables import coerce
+from friction.intake.dataset import read_tables
+from friction.run.fit import FitRefused, _lock, fit
+from friction.run.truths import add_unsmoothed, nav_truth_events, with_truth
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile, write
 
 
 @pytest.fixture(scope="module")

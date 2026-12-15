@@ -7,12 +7,12 @@ import pandas as pd
 import pytest
 from scipy import stats
 
-from pe_model import config
-from pe_model.layer2.pacing import fit_pacing, scenarios
-from pe_model.layer2.solver import implied_return, present_value, price
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import SynthData, generate_profile
-from pe_model.synth.valuation import project_flows
+from friction import config
+from friction.layer2.pacing import fit_pacing, scenarios
+from friction.layer2.solver import implied_return, present_value, price
+from friction.store import PointInTimeStore
+from friction.synth.generate import SynthData, generate_profile
+from friction.synth.valuation import project_flows
 
 
 @pytest.fixture(scope="module")

@@ -7,7 +7,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from pe_model.waterfall import (
+from friction.waterfall import (
     Deal,
     Ledger,
     State,
@@ -212,7 +212,7 @@ def test_net_value_rises_with_gross_value() -> None:
 
 def test_engine_agrees_with_the_generators_independent_waterfall() -> None:
     """Two separate implementations of whole-fund carry with a full catch-up must agree."""
-    from pe_model.synth.waterfall import split_whole_fund
+    from friction.synth.waterfall import split_whole_fund
 
     rng = np.random.default_rng(0)
     for _ in range(500):

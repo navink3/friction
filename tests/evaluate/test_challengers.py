@@ -15,12 +15,12 @@ from sklearn.linear_model import LinearRegression, RidgeCV
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from pe_model.evaluate import challengers as C
-from pe_model.evaluate.datasets import LadderData, Windows, ladder_datasets, windows
-from pe_model.evaluate.features import STAKE_EXTRA
-from pe_model.ml.ladder import Rung
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.evaluate import challengers as C
+from friction.evaluate.datasets import LadderData, Windows, ladder_datasets, windows
+from friction.evaluate.features import STAKE_EXTRA
+from friction.ml.ladder import Rung
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 W = Windows(
     pd.Timestamp("2016-01-01", tz="UTC"),
@@ -192,7 +192,7 @@ def test_ev_ebitda_uses_profitable_rows_and_the_same_error_units() -> None:
 
 
 def _trades(n: int = 200, seed: int = 0, signal: float = 0.0) -> pd.DataFrame:
-    from pe_model.layer2.features import NUMERIC, STRATEGIES
+    from friction.layer2.features import NUMERIC, STRATEGIES
 
     rng = np.random.default_rng(seed)
     d = pd.DataFrame({c: rng.normal(size=n) for c in NUMERIC})
@@ -207,8 +207,8 @@ def _trades(n: int = 200, seed: int = 0, signal: float = 0.0) -> pd.DataFrame:
 
 
 def test_the_ridge_baseline_is_rebuilt_exactly() -> None:
-    from pe_model.layer2.features import NUMERIC
-    from pe_model.layer2.required_return import Ridge
+    from friction.layer2.features import NUMERIC
+    from friction.layer2.required_return import Ridge
 
     d = _trades()
     tr, va = d.iloc[:150], d.iloc[150:]

@@ -1,4 +1,4 @@
-# How `pe-model fit` turns a dataset into a fitted model.
+# How `friction fit` turns a dataset into a fitted model.
 
 # How each strategy is valued (D-30, decided 4 Dec 2026):
 #   layer1_everywhere - every strategy on the return-index Kalman filter, no correction
@@ -19,5 +19,5 @@ routing: layer1_everywhere
 selection_truth: unsmoothed_nav
 
 # Everything the fit sees is what was known before the test window opens: the test window
-# (the most recent `backtest.splits.test_quarters`) is scored only by `pe-model final-report`.
+# (the most recent `backtest.splits.test_quarters`) is scored only by `friction final-report`.
 lock: start_of_test_window

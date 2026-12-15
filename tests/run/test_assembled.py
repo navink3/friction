@@ -7,14 +7,14 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest import walk_forward
-from pe_model.layer1.model import ParticleIndexFilter
-from pe_model.run.assembled import COHORT, AssembledValuer, Calibrator, compose, engine
-from pe_model.run.components import ComponentSet, col
-from pe_model.run.scoring import market_vol
-from pe_model.run.selection import Selection
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.backtest import walk_forward
+from friction.layer1.model import ParticleIndexFilter
+from friction.run.assembled import COHORT, AssembledValuer, Calibrator, compose, engine
+from friction.run.components import ComponentSet, col
+from friction.run.scoring import market_vol
+from friction.run.selection import Selection
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 
 def _wide() -> pd.DataFrame:

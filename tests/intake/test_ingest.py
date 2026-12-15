@@ -10,12 +10,12 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from pe_model.contract.tables import TABLES, coerce
-from pe_model.intake.dataset import data_hash, read_manifest, read_tables
-from pe_model.intake.export import export_raw
-from pe_model.intake.ingest import IntakeError, ingest
-from pe_model.intake.mapping import Mapping, load
-from pe_model.synth.generate import generate_profile
+from friction.contract.tables import TABLES, coerce
+from friction.intake.dataset import data_hash, read_manifest, read_tables
+from friction.intake.export import export_raw
+from friction.intake.ingest import IntakeError, ingest
+from friction.intake.mapping import Mapping, load
+from friction.synth.generate import generate_profile
 
 
 @pytest.fixture(scope="module")
@@ -189,7 +189,7 @@ def test_mapping_files_are_checked_before_any_data(change: dict, message: str) -
 
 
 def test_the_example_in_the_docstring_is_a_valid_mapping(tmp_path: Path) -> None:
-    from pe_model.intake import mapping as M
+    from friction.intake import mapping as M
 
     text = M.__doc__.split("```yaml")[1].split("```")[0]  # type: ignore[union-attr]
     (tmp_path / "m.yaml").write_text(text)

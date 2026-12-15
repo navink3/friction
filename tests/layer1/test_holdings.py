@@ -6,11 +6,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.layer1.holdings.bottom_up import BottomUp, _Tables
-from pe_model.layer1.holdings.common import merton_equity, survival_probability
-from pe_model.layer1.holdings.mark_forward import floating_price
-from pe_model.store import PointInTimeStore, assert_no_lookahead
-from pe_model.synth.generate import SynthData, generate_profile
+from friction.layer1.holdings.bottom_up import BottomUp, _Tables
+from friction.layer1.holdings.common import merton_equity, survival_probability
+from friction.layer1.holdings.mark_forward import floating_price
+from friction.store import PointInTimeStore, assert_no_lookahead
+from friction.synth.generate import SynthData, generate_profile
 
 
 @pytest.fixture(scope="module")

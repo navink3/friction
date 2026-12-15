@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from pe_model.contract import ValuationRecord
-from pe_model.contract.enums import AttributionComponent as A
+from friction.contract import ValuationRecord
+from friction.contract.enums import AttributionComponent as A
 
 NAV_DATE = datetime(2026, 3, 31, tzinfo=UTC)
 RECEIVED = datetime(2026, 5, 20, 9, 30, tzinfo=UTC)

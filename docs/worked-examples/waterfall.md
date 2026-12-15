@@ -1,7 +1,7 @@
 # Waterfall: hand-worked examples
 
 Each example is computed by hand below, then checked by `tests/waterfall/test_engine.py`
-against `src/pe_model/waterfall/engine.py`. All examples use 20% carry and an 8% preferred
+against `src/friction/waterfall/engine.py`. All examples use 20% carry and an 8% preferred
 return unless stated. Times are in years.
 
 ## The tiers

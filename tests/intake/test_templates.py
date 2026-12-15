@@ -5,9 +5,9 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from pe_model.contract.tables import TABLES
-from pe_model.intake.mapping import Mapping
-from pe_model.intake.templates import dictionary_rows, template_mapping, write_templates
+from friction.contract.tables import TABLES
+from friction.intake.mapping import Mapping
+from friction.intake.templates import dictionary_rows, template_mapping, write_templates
 
 
 def test_one_template_per_table_with_the_contract_columns(tmp_path: Path) -> None:

@@ -1,6 +1,6 @@
 # Scorecard: the prospective record
 
-Model version `pe-model 0.1.0, run small-seed7` (specification `72e3a62a03b8`). 208 valuation records from 2023-03-31 to 2024-12-31, scored against data `f3d44b8590fd`.
+Model version `friction 0.1.0, run small-seed7` (specification `40a82a27f292`). 208 valuation records from 2023-03-31 to 2024-12-31, scored against data `f3d44b8590fd`.
 
 104 reported NAVs arrived after a record that stood at their date (at most 7 days earlier, and before the NAV was known). Truth: unsmoothed NAV. Each value below was emitted before its truth existed; nothing was refitted to produce this page.
 

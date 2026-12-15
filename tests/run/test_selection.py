@@ -6,9 +6,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.backtest.metrics import with_errors
-from pe_model.backtest.ml_rules import layer1_kept
-from pe_model.run.selection import Selection, select
+from friction.backtest.metrics import with_errors
+from friction.backtest.ml_rules import layer1_kept
+from friction.run.selection import Selection, select
 
 N_DATES, N_FUNDS = 40, 12
 

@@ -7,12 +7,12 @@ import pandas as pd
 import pytest
 from truth_valuer import TruthValuer
 
-from pe_model.backtest.interface import POINT
-from pe_model.layer1.stake import stake_values
-from pe_model.layer2.labels import trade_labels
-from pe_model.layer2.model import Layer2
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.backtest.interface import POINT
+from friction.layer1.stake import stake_values
+from friction.layer2.labels import trade_labels
+from friction.layer2.model import Layer2
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 pytestmark = pytest.mark.slow
 

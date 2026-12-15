@@ -8,17 +8,17 @@ import pandas as pd
 import pytest
 from truth_valuer import TruthValuer
 
-from pe_model.layer2.features import SIGNS
-from pe_model.layer2.labels import trade_labels
-from pe_model.layer2.required_return import (
+from friction.layer2.features import SIGNS
+from friction.layer2.labels import trade_labels
+from friction.layer2.required_return import (
     Hierarchical,
     Ridge,
     SignedNetwork,
     inverse_mills,
     selection_model,
 )
-from pe_model.store import PointInTimeStore
-from pe_model.synth.generate import generate_profile
+from friction.store import PointInTimeStore
+from friction.synth.generate import generate_profile
 
 pytestmark = pytest.mark.slow
 

@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pe_model.evaluate import stat_tests as T
+from friction.evaluate import stat_tests as T
 
 RNG = np.random.default_rng(11)
 
